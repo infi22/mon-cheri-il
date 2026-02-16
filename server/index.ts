@@ -11,7 +11,7 @@ import {
   getSeasonalOutfits, 
   generateStyleDNA, 
   getCinemaCouture 
-} from './geminiService';
+} from './geminiService.js';
 
 dotenv.config({ path: '.env.local' });
 dotenv.config();
