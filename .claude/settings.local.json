@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Windows-MCP__State-Tool",
+      "WebFetch(domain:apps.apple.com)",
+      "WebFetch(domain:play.google.com)",
+      "Bash(findstr:*)",
+      "Bash(dir:*)",
+      "Bash(npm run dev:*)",
+      "mcp__Windows-MCP__App-Tool",
+      "mcp__Windows-MCP__Shortcut-Tool",
+      "Bash(npx tsc:*)",
+      "Bash(curl:*)",
+      "Bash(start http://localhost:3000)",
+      "mcp__Windows-MCP__Scrape-Tool",
+      "Bash(start \"\" \"C:\\\\Users\\\\micke\\\\AppData\\\\Local\\\\Temp\\\\set_paywall.html\")",
+      "Bash(cd:*)",
+      "Bash(npx create-expo-app:*)",
+      "Bash(npx expo install:*)",
+      "Bash(npm install:*)",
+      "Bash(ls -la \"C:\\\\DEV\\\\MC LATEST\\\\mobile\\\\src\"\" 2>/dev/null && echo \"---\" && find \"C:DEVMC LATESTmobile\" -name \"*.tsx\" -o -name \"*.ts \")",
+      "Bash(node -e:*)",
+      "Bash(ipconfig:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx -y kill-port:*)",
+      "Bash(netstat:*)",
+      "WebFetch(domain:ai.google.dev)",
+      "Bash(npx vite build:*)",
+      "Bash(cmd.exe //c \"taskkill /PID 60472 /F\")",
+      "Bash(cmd.exe //c \"taskkill /PID 55696 /F\")",
+      "Bash(wc:*)",
+      "Bash(pkill:*)",
+      "Bash(powershell:*)",
+      "Bash(npx vite:*)",
+      "Bash(timeout:*)",
+      "Bash(ping:*)",
+      "Bash(npm run dev:user:*)"
+    ]
+  }
+}

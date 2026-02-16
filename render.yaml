@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: moncheri-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:server
+    startCommand: npm run start:server
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: GEMINI_API_KEY
+        sync: false # You will enter this manually in Render dashboard

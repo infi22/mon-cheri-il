@@ -1,0 +1,7 @@
+{
+  "name": "Copy of  🫦MonChéri Elite Fashion🫦kj98",
+  "description": "MonChéri Elite Fashion is a high-fashion photo-based styling app for kids and teens (ages 4–17). It uses Gemini 2.5 Pro to generate three polished looks—Luxury Edition, Contemporary Classic, and Trend Accent—based on an uploaded photo and age.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
