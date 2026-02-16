@@ -25,10 +25,19 @@ app.use(cors({
   origin: function (origin, callback) {
     // Allow requests with no origin (like mobile apps or curl requests)
     if (!origin) return callback(null, true);
-    // Allow local network and localhost
-    if (origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('192.168.')) {
+    
+    // Allow local development and Vercel deployments
+    if (
+      origin.includes('localhost') || 
+      origin.includes('127.0.0.1') || 
+      origin.includes('192.168.') ||
+      origin.includes('vercel.app') ||
+      origin.includes('mon-cheri') // Allow custom domain if it contains mon-cheri
+    ) {
       return callback(null, true);
     }
+    
+    console.log('Blocked by CORS:', origin);
     callback(new Error('Not allowed by CORS'));
   },
   credentials: true

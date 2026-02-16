@@ -3,9 +3,9 @@ import { getTrendBrief, getCurrentSeason } from './trendService';
 import { getStyleDNA } from './storageService'; // We might need this, or pass it in
 
 // Function to get the backend URL
-// In development, Vite proxy handles /api -> localhost:3001
-// In styling, we just use /api
-const API_BASE = '/api';
+// In development, Vite proxy handles /api -> localhost:3005
+// In production, we use the VITE_API_URL environment variable
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 export interface SuggestionsResult {
   suggestions: OutfitResponse;
