@@ -1,6 +1,6 @@
-import { OutfitResponse, GroundingChunk, Outfit, SavedLook, Theme, themes, SeasonId, StyleDNA, Critique } from '../types.js';
-import { getTrendBrief, getCurrentSeason } from './trendService.js';
-import { getStyleDNA } from './storageService.js'; // We might need this, or pass it in
+import { OutfitResponse, GroundingChunk, Outfit, SavedLook, Theme, themes, SeasonId, StyleDNA, Critique } from '../types';
+import { getTrendBrief, getCurrentSeason } from './trendService';
+import { getStyleDNA } from './storageService'; // We might need this, or pass it in
 
 // Function to get the backend URL
 // In development, Vite proxy handles /api -> localhost:3005

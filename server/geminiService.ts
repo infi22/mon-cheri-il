@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type, Modality } from "@google/genai";
-import { OutfitResponse, GroundingChunk, Outfit, SavedLook, Theme, themes, SeasonId, StyleDNA, Critique } from './types';
-import { getTrendBrief, getCurrentSeason, getCurrentTrends } from './trendService';
+import { OutfitResponse, GroundingChunk, Outfit, SavedLook, Theme, themes, SeasonId, StyleDNA, Critique } from './types.js';
+import { getTrendBrief, getCurrentSeason, getCurrentTrends } from './trendService.js';
 
 export interface SuggestionsResult {
   suggestions: OutfitResponse;
