@@ -1,5 +1,23 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { getFashionQuote, FashionWisdom } from '../services/geminiService';
+
+type FashionWisdom = {
+  quote: string;
+  attribution: string;
+  vibe: 'philosophical' | 'chaotic' | 'poetic' | 'savage' | 'mystical';
+};
+
+const fashionQuotes: FashionWisdom[] = [
+  { quote: 'Every mirror is a runway if you walk away from it slowly enough.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'philosophical' },
+  { quote: 'Style is the only language that doesn\'t need translation — just audacity.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'chaotic' },
+  { quote: 'The best outfit is the one that makes strangers wonder what you\'re celebrating.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'poetic' },
+  { quote: 'Fashion fades, but the memory of a perfect silhouette is eternal.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'mystical' },
+  { quote: 'Dress like you\'re already the person you\'re becoming.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'savage' },
+  { quote: 'Elegance is when the inside is as beautiful as the outside.', attribution: 'Coco Chanel', vibe: 'philosophical' },
+  { quote: 'In a world full of trends, I want to remain a classic.', attribution: 'Iman', vibe: 'poetic' },
+  { quote: 'What you wear is how you present yourself to the world. Fashion is instant language.', attribution: 'Miuccia Prada', vibe: 'chaotic' },
+  { quote: 'Clothes mean nothing until someone lives in them.', attribution: 'Marc Jacobs', vibe: 'mystical' },
+  { quote: 'The joy of dressing is an art.', attribution: 'John Galliano', vibe: 'savage' },
+];
 
 const vibeConfig = {
   philosophical: {
@@ -31,38 +49,17 @@ const vibeConfig = {
 
 const QuoteDisplay: React.FC = () => {
   const [wisdom, setWisdom] = useState<FashionWisdom | null>(null);
-  const [loading, setLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const fetchQuote = useCallback(async (isRefresh = false) => {
-    try {
-      if (isRefresh) setIsRefreshing(true);
-      else setLoading(true);
-      const result = await getFashionQuote();
-      setWisdom(result);
-    } catch {
-      setWisdom({
-        quote: 'Every mirror is a runway if you walk away from it slowly enough.',
-        attribution: 'Le Mot, MonChéri Atelier',
-        vibe: 'philosophical',
-      });
-    } finally {
-      setLoading(false);
-      setIsRefreshing(false);
-    }
+    if (isRefresh) setIsRefreshing(true);
+    // Pick a random quote from the local collection
+    const randomIndex = Math.floor(Math.random() * fashionQuotes.length);
+    setWisdom(fashionQuotes[randomIndex]);
+    setTimeout(() => setIsRefreshing(false), 300);
   }, []);
 
   useEffect(() => { fetchQuote(); }, [fetchQuote]);
-
-  if (loading) {
-    return (
-      <div className="w-full max-w-md mx-auto my-6 px-4">
-        <div className="text-center py-6">
-          <p className="text-xs uppercase tracking-[0.3em] text-gray-500/60 animate-pulse">Le Mot is composing...</p>
-        </div>
-      </div>
-    );
-  }
 
   if (!wisdom) return null;
 

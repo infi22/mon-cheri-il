@@ -484,12 +484,9 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
 
     try {
       const outfits = await getTrendOutfits(
-        trend.name,
-        trend.description,
-        trend.designers,
-        trend.colors,
         imageBase64,
-        imageFile.type
+        imageFile.type,
+        trend.name
       );
       setDisplayedOutfits(outfits);
       setCurrentOutfitIndex(0);
