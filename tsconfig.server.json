@@ -5,6 +5,8 @@
     "moduleResolution": "node",
     "outDir": "./dist",
     "target": "es2020",
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
     "skipLibCheck": true,
     "esModuleInterop": true
   },

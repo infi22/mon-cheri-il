@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "concurrently \"npx tsx server/index.ts\" \"vite\"",
     "build:server": "tsc -p tsconfig.server.json",
-    "start:server": "node dist/server/index.js",
+    "start:server": "node dist/index.js",
     "dev:user": "vite --config vite.config.user.ts",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
