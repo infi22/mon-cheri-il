@@ -292,8 +292,9 @@ const App: React.FC = () => {
       setLoading(false);
 
       // Auto-visualize outfits in background: premium = all, free = first outfit only (teaser)
+      // Visualize ALL outfits that have items (don't filter by style name — Gemini returns varying style labels)
       const allVisualizableOutfits = result.suggestions.outfits.filter(o =>
-        ['Luxury Edition', 'Contemporary Classic', 'Trend Accent', 'Future Forward'].includes(o.style)
+        o.items && o.items.length > 0
       );
 
       const isPremium = isPremiumUser();
@@ -305,13 +306,17 @@ const App: React.FC = () => {
       setVizTotal(isPremium ? allVisualizableOutfits.length : 1);
       setVizDone(0);
 
-      // Serialize visualization calls to avoid Gemini rate limits (parallel = 429 errors)
+      // Serialize visualization calls with delay to avoid Gemini rate limits (parallel = 429 errors)
       const visualizeSequentially = async () => {
         let freeVizSuccess = 0;
 
-        for (const outfit of allVisualizableOutfits) {
+        for (let i = 0; i < allVisualizableOutfits.length; i++) {
+          const outfit = allVisualizableOutfits[i];
           // Free users: stop after 1 successful visualization
           if (!isPremium && freeVizSuccess >= 1) break;
+
+          // Small delay between calls to avoid 429 rate limits (skip first)
+          if (i > 0) await new Promise(r => setTimeout(r, 2000));
 
           const itemsDescription = (outfit.items || []).map(i => `${i.name} (${i.color})`).join(', ');
 
@@ -325,14 +330,16 @@ NEW OUTFIT TO DRESS THEM IN:
 IMPORTANT: You MUST change their clothes to this new outfit. Keep the same ${genderLabel} (face, hair, body, pose) and same background, but their clothing must be completely replaced with the items listed above. The outfit must be appropriate for a ${genderLabel}. Make it look like a real photograph. Do NOT add any text, labels, watermarks, or badges to the image.`;
 
           try {
+              console.log(`[MonChéri Viz] Starting outfit ${i + 1}/${allVisualizableOutfits.length}: "${outfit.name}" (style: ${outfit.style})`);
               const newImageBase64 = await editImage(imageBase64, imageFile.type, prompt);
+              console.log(`[MonChéri Viz] SUCCESS for "${outfit.name}" — image length: ${newImageBase64?.length || 0}`);
               handleVisualizeComplete(outfit.name, `data:${imageFile.type};base64,${newImageBase64}`);
               if (!isPremium) {
                 incrementFreeVizCount();
                 freeVizSuccess++;
               }
-          } catch(err) {
-              console.error(`Auto-visualization failed for "${outfit.name}":`, err);
+          } catch(err: any) {
+              console.error(`[MonChéri Viz] FAILED for "${outfit.name}":`, err?.message || err);
               if (!isPremium) console.log(`[MonChéri] Retrying with next outfit...`);
           } finally {
               setVizDone(prev => prev + 1);
