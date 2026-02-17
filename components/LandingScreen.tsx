@@ -1,134 +1,175 @@
-import React, { useState, useEffect } from 'react';
-import CameraCapture from './CameraCapture';
-import GlossyLipsIcon from './GlossyLipsIcon';
+import React, { useState, useEffect, useRef } from 'react';
 
 interface LandingScreenProps {
-  onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  onPhotoCapture: (file: File) => void;
+  onStart: () => void;
+  onDemo: () => void;
+  onUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-const demoModels = [
-  { path: '/demo/model.jpg', type: 'image/jpeg', name: 'demo-model.jpg' },
-  { path: '/demo/man.png',   type: 'image/png',  name: 'demo-model-man.png' },
-];
-let demoIndex = Math.random() < 0.5 ? 0 : 1;
-
-const chicSubtitles = [
-  "Style is a way to say who you are without having to speak.",
-  "Fashion fades, only style remains the same.",
-  "Elegance is refusal.",
-  "Dress like you're already famous.",
-  "Trends coming and going. Style is forever."
-];
-
-const LandingScreen: React.FC<LandingScreenProps> = ({ onFileChange, onPhotoCapture }) => {
-  const [isCameraActive, setIsCameraActive] = useState(false);
-  const [subtitle, setSubtitle] = useState('');
-  const [isLoadingDemo, setIsLoadingDemo] = useState(false);
+const LandingScreen: React.FC<LandingScreenProps> = ({ onStart, onDemo, onUpload }) => {
+  // ... (rest of logic unchanged) ...
+  const [isVisible, setIsVisible] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setSubtitle(chicSubtitles[Math.floor(Math.random() * chicSubtitles.length)]);
-    document.documentElement.classList.add('dark');
+    setIsVisible(true);
   }, []);
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setIsCameraActive(false);
-    onFileChange(e);
+  const handleStartClick = () => {
+    onStart(); 
+    fileInputRef.current?.click();
   };
 
-  const handleCaptureAndClose = (file: File) => {
-    onPhotoCapture(file);
-    setIsCameraActive(false);
-  };
-
-  const handleTryDemo = async () => {
-    setIsLoadingDemo(true);
-    try {
-      const pick = demoModels[demoIndex % demoModels.length];
-      demoIndex++;
-      const response = await fetch(pick.path);
-      if (!response.ok) throw new Error('Demo image not found');
-      const blob = await response.blob();
-      const file = new File([blob], pick.name, { type: pick.type });
-      onPhotoCapture(file);
-    } catch (err) {
-      console.error('Failed to load demo image:', err);
-      alert('Demo image not available yet. Please upload your own photo.');
-    } finally {
-      setIsLoadingDemo(false);
-    }
-  };
-
-  if (isCameraActive) {
-    return (
-        <div className="w-full max-w-lg mx-auto animate-fade-in">
-            <CameraCapture onCapture={handleCaptureAndClose} onClose={() => setIsCameraActive(false)} />
-        </div>
-    );
-  }
+  const CheckIcon = () => (
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      width="10" 
+      height="10" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      strokeWidth="3" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+      className="text-amber-400"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-center p-6 animate-fade-in relative overflow-hidden">
-      {/* Soft ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-purple-900/15 to-blue-900/10 rounded-full blur-[120px] pointer-events-none"></div>
-      {/* Secondary warm glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-b from-gold-500/5 to-transparent rounded-full blur-[100px] pointer-events-none"></div>
+    <div className="min-h-screen bg-transparent text-white overflow-hidden relative font-sans">
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={onUpload}
+        accept="image/*"
+        className="hidden"
+      />
 
-      {/* ── Hero Block ── */}
-      <div className="flex flex-col items-center z-10">
-
-        {/* Lips Icon */}
-        <GlossyLipsIcon className="text-5xl sm:text-6xl md:text-7xl opacity-40 animate-fade-slide-in-down mb-6" />
-
-        {/* Logo */}
-        <h1 className="text-7xl sm:text-8xl md:text-[10rem] font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white via-white/85 to-white/30 tracking-tighter leading-[0.85] select-none animate-fade-slide-in-down" style={{ animationDelay: '50ms' }}>
-          MonChéri
-        </h1>
-
-        {/* Elite Fashion — luxury spaced serif */}
-        <p className="mt-3 sm:mt-4 font-luxury text-sm sm:text-base tracking-[0.35em] text-gold-500/70 uppercase select-none animate-fade-slide-in-up" style={{ animationDelay: '120ms' }}>
-          Elite Fashion
-        </p>
-
-        {/* Gold divider */}
-        <div className="mt-6 mb-5 h-px w-16 bg-gradient-to-r from-transparent via-gold-500/30 to-transparent animate-fade-slide-in-up" style={{ animationDelay: '180ms' }}></div>
-
-        {/* Quote */}
-        <p className="text-sm sm:text-base font-serif italic text-white/35 tracking-wide max-w-xs text-center animate-fade-slide-in-up" style={{ animationDelay: '220ms' }}>
-          "{subtitle}"
-        </p>
-
-        {/* ── Buttons ── */}
-        <div className="flex flex-col items-center gap-3 mt-8 w-full max-w-xs animate-fade-slide-in-up" style={{ animationDelay: '300ms' }}>
-
-          {/* Upload */}
-          <label
-            htmlFor="photo-upload-landing"
-            className="w-full flex items-center justify-center gap-3 px-6 py-3.5 rounded-full border border-gold-500/20 hover:border-gold-500/50 hover:bg-gold-500/5 transition-all duration-500 cursor-pointer backdrop-blur-sm group"
-          >
-            <span className="text-sm opacity-70 group-hover:opacity-100 transition-opacity">📸</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70 group-hover:text-white/90 transition-colors">Upload Photo</span>
-            <input id="photo-upload-landing" name="photo-upload-landing" type="file" className="sr-only" accept="image/*" onChange={handleFileSelect} />
-          </label>
-
-          {/* Demo */}
-          <button
-            onClick={handleTryDemo}
-            disabled={isLoadingDemo}
-            className="w-full flex items-center justify-center gap-3 px-6 py-3.5 rounded-full border border-white/10 hover:border-gold-500/30 hover:bg-gold-500/5 transition-all duration-500 backdrop-blur-sm disabled:opacity-40 group"
-          >
-            <span className="text-sm opacity-50 group-hover:opacity-80 transition-opacity">✨</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/40 group-hover:text-white/70 transition-colors">
-              {isLoadingDemo ? 'Loading…' : 'Try Demo'}
-            </span>
-          </button>
+      {/* 1) Background - Kept minimal to show flash-bg orbs from App.tsx */}
+      
+      {/* Main Content Container */}
+      <div className={`relative z-10 flex flex-col items-center justify-center min-h-screen px-4 py-8 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        
+        {/* 2) Header */}
+        <div className="text-center mb-8">
+          {/* Lips icon */}
+          <div className="text-4xl mb-3 filter drop-shadow-lg">👄</div>
+          
+          {/* Main Title */}
+          <h1 className="font-serif text-5xl md:text-6xl tracking-tight bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent mb-2">
+            MonChéri
+          </h1>
+          
+          {/* Sub Label */}
+          <p className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-indigo-100/60 font-medium">
+            Elite AI Fashion
+          </p>
         </div>
-      </div>
 
-      {/* Footer tagline – pinned to bottom via flex, NOT absolute */}
-      <p className="mt-auto pt-10 pb-4 text-[10px] font-luxury uppercase tracking-[0.3em] text-white/10 select-none z-10">
-        The Intelligence of Haute Couture
-      </p>
+        {/* 3) Headline */}
+        <h2 className="text-3xl md:text-5xl font-medium text-center leading-tight mb-4 max-w-3xl filter drop-shadow-lg">
+          Turn Your Photo<br />
+          <span className="text-white/90">Into a Runway Look.</span>
+        </h2>
+
+        {/* 4) Subheadline */}
+        <p className="text-lg text-white/70 mb-10 text-center font-light max-w-xl drop-shadow-md">
+          Upload a photo. Instantly experience your transformation.
+        </p>
+
+        {/* TRANSFORMATION BLOCK (LOCKED DESIGN) */}
+        <div className="relative w-full max-w-4xl aspect-[4/3] md:aspect-[2/1] border border-amber-500/30 rounded-lg shadow-2xl overflow-hidden mb-12 group backdrop-blur-sm">
+          
+          {/* Desktop: Horizontal Split | Mobile: Vertical Split happens via CSS if needed */}
+          <div className="flex flex-col md:flex-row h-full w-full">
+            
+            {/* Left Panel: BEFORE */}
+            <div className="relative w-full md:w-1/2 h-1/2 md:h-full overflow-hidden">
+              <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10">
+                <span className="text-[10px] uppercase tracking-widest text-white/80 font-bold">Before</span>
+              </div>
+              <img 
+                src="/hero-before.png" 
+                alt="Before Transformation" 
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            {/* DIVIDER - kept gold per directive */}
+            {/* Desktop: Vertical Line */}
+            <div className="hidden md:flex w-[1px] bg-gradient-to-b from-transparent via-amber-400 to-transparent relative z-20 shadow-[0_0_10px_rgba(251,191,36,0.6)]">
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#0a0a12] border border-amber-500/50 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.4)]">
+                 <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" />
+               </div>
+            </div>
+            
+            {/* Mobile: Horizontal Line */}
+            <div className="md:hidden h-[1px] w-full bg-gradient-to-r from-transparent via-amber-400 to-transparent relative z-20 shadow-[0_0_10px_rgba(251,191,36,0.6)]">
+               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#0a0a12] border border-amber-500/50 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(251,191,36,0.4)]">
+                 <div className="w-1.5 h-1.5 bg-amber-400 rounded-full animate-pulse" />
+               </div>
+            </div>
+
+            {/* Right Panel: AFTER */}
+            <div className="relative w-full md:w-1/2 h-1/2 md:h-full overflow-hidden">
+              <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-500/20 backdrop-blur-md rounded-full border border-amber-500/30 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
+                <span className="text-[10px] uppercase tracking-widest text-amber-200 font-bold">After</span>
+              </div>
+              <img 
+                 src="/hero-after.png" 
+                 alt="After Transformation" 
+                 className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+          
+          {/* Frame Glow */}
+          <div className="absolute inset-0 border border-amber-500/20 rounded-lg pointer-events-none" />
+        </div>
+
+        {/* CTA STACK */}
+        <div className="flex flex-col items-center gap-4 w-full max-w-sm">
+          
+          {/* Primary Button */}
+          <button 
+            onClick={handleStartClick}
+            className="w-full py-4 bg-white text-black rounded-full font-medium text-lg tracking-wide shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden group"
+          >
+            <span className="relative z-10">Start Your Transformation</span>
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
+          </button>
+
+          {/* Secondary Button */}
+          <button 
+            onClick={onDemo}
+            className="w-full py-3 bg-transparent border border-white/20 text-white/70 hover:text-white hover:border-white/40 rounded-full font-light text-sm tracking-widest uppercase transition-all duration-300"
+          >
+            View Demo Looks
+          </button>
+
+          {/* Trust Strip */}
+          <div className="flex items-center justify-center gap-4 mt-2 text-[10px] md:text-xs text-white/40 font-medium tracking-wide">
+            <span className="flex items-center gap-1"><CheckIcon /> Instant results</span>
+            <span className="flex items-center gap-1"><CheckIcon /> Free preview</span>
+            <span className="flex items-center gap-1"><CheckIcon /> No signup required</span>
+          </div>
+          
+        </div>
+
+        {/* Legal Footer — required by Apple App Store & Google Play */}
+        <div className="mt-16 mb-4 flex flex-wrap items-center justify-center gap-3 text-[10px] text-white/25 tracking-wide">
+          <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">Privacy Policy</a>
+          <span>·</span>
+          <a href="/terms-of-service.html" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">Terms of Service</a>
+          <span>·</span>
+          <a href="/eula.html" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">EULA</a>
+          <span>·</span>
+          <a href="/support.html" target="_blank" rel="noopener noreferrer" className="hover:text-white/50 transition-colors">Support</a>
+        </div>
+
+      </div>
     </div>
   );
 };

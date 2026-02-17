@@ -695,6 +695,35 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
   
   const hasBonusOutfit = suggestionsData ? suggestionsData.suggestions.outfits.some(o => o.style === 'Future Forward') : false;
   
+  const handleDemoLoad = async () => {
+      setLoading(true);
+      try {
+          // Fetch the local demo image (Reference 2 / OG Babe)
+          const response = await fetch('/hero-before.png');
+          const blob = await response.blob();
+          
+          // Convert to Base64
+          const reader = new FileReader();
+          reader.onloadend = () => {
+              const base64data = (reader.result as string).split(',')[1];
+              setImageBase64(base64data);
+              
+              // Create a dummy file object
+              const file = new File([blob], "demo-photo.png", { type: "image/png" });
+              setImageFile(file);
+              setPreviewUrl(URL.createObjectURL(blob));
+              
+              // Trigger analytics
+              registerAction('action', 'demo_load', 'User loaded demo image');
+          };
+          reader.readAsDataURL(blob);
+      } catch (err) {
+          console.error("Demo load failed", err);
+          setError("Could not load demo. Please upload a photo.");
+          setLoading(false);
+      }
+  };
+
   return (
     <>
       <div className="flash-bg">
@@ -820,8 +849,9 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
             <main className={`${imageFile ? 'mt-8' : ''} flex-grow flex flex-col ${!imageFile ? 'items-center justify-center' : ''}`}>
             {!imageFile ? (
               <LandingScreen
-                onFileChange={handleFileChange}
-                onPhotoCapture={handlePhotoCapture}
+                onStart={() => {}} 
+                onDemo={handleDemoLoad}
+                onUpload={handleFileChange}
               />
             ) : (
               <>
