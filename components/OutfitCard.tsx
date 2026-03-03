@@ -380,8 +380,25 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
           ) : null;
         })()}
         
+        {/* Shopping Links - Always Visible */}
+        <div className="flex flex-wrap gap-2 mb-4">
+            {outfit.items.map((item, index) => (
+                <a
+                    key={index}
+                    href={item.link || buildShoppingUrl(item)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-white/10 hover:border-gold-400/40 text-white/70 hover:text-gold-400 text-xs transition-colors"
+                >
+                    <span>{item.name}</span>
+                    <span className="text-gold-400/60 text-[10px]">→</span>
+                </a>
+            ))}
+        </div>
+
         {/* Collapsible Details */}
-        <button 
+        <button
           onClick={(e) => { e.stopPropagation(); setIsDetailsExpanded(!isDetailsExpanded); }}
           className="group flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors mb-4 w-fit"
         >
