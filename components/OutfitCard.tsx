@@ -62,6 +62,11 @@ const ItemIcon: React.FC<{category: string}> = ({ category }) => {
     return <span className="mr-2">{icons[category] || '▫️'}</span>
 }
 
+const buildShoppingUrl = (item: { name: string; color: string }): string => {
+    const query = `${item.name} ${item.color}`.trim();
+    return `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(query)}`;
+};
+
 const loadingMessages = [
     "Consulting the archives...",
     "Sketching couture concepts...",
@@ -375,8 +380,25 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
           ) : null;
         })()}
         
+        {/* Shopping Links - Always Visible */}
+        <div className="flex flex-wrap gap-2 mb-4">
+            {outfit.items.map((item) => (
+                <a
+                    key={item.name}
+                    href={item.link || buildShoppingUrl(item)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-white/10 hover:border-gold-400/40 text-white/70 hover:text-gold-400 text-xs transition-colors"
+                >
+                    <span>{item.name}</span>
+                    <span className="text-gold-400/60 text-[10px]">→</span>
+                </a>
+            ))}
+        </div>
+
         {/* Collapsible Details */}
-        <button 
+        <button
           onClick={(e) => { e.stopPropagation(); setIsDetailsExpanded(!isDetailsExpanded); }}
           className="group flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors mb-4 w-fit"
         >
@@ -386,11 +408,22 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
         
         <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isDetailsExpanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
             <ul className="space-y-3 mb-6">
-                {outfit.items.map((item, index) => (
-                    <li key={index} className="flex flex-col text-sm">
+                {outfit.items.map((item) => (
+                    <li key={item.name} className="flex flex-col text-sm">
                          <div className="flex justify-between items-baseline">
                              <span className="text-white/90 font-medium">{item.name}</span>
-                             {item.price_estimate && <span className="text-white/40 text-xs">${item.price_estimate}</span>}
+                             <div className="flex items-baseline gap-2">
+                                 {item.price_estimate && <span className="text-white/40 text-xs">${item.price_estimate}</span>}
+                                 <a
+                                     href={item.link || buildShoppingUrl(item)}
+                                     target="_blank"
+                                     rel="noopener noreferrer"
+                                     onClick={(e) => e.stopPropagation()}
+                                     className="text-gold-400/70 hover:text-gold-400 text-[10px] uppercase tracking-widest font-bold transition-colors"
+                                 >
+                                     Shop →
+                                 </a>
+                             </div>
                          </div>
                          <div className="text-white/50 text-xs mt-0.5 font-light">
                              {item.designer && <span className="text-gold-400/80">{item.designer}</span>}

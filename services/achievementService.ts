@@ -2,7 +2,6 @@
 // Creates engaging, fashion-forward achievements instead of boring tokens
 
 import { StyleAchievement } from '../components/StyleNotification';
-import { sendNotification, isNotificationEnabled } from './notificationService';
 
 const ACHIEVEMENTS_KEY = 'moncheri-achievements';
 const PROGRESS_KEY = 'moncheri-style-progress';
@@ -175,15 +174,7 @@ const tryUnlockAchievement = (id: string): StyleAchievement | null => {
   if (!achievementDef) return null;
   
   saveAchievement(id);
-  
-  // Also send push notification if enabled
-  if (isNotificationEnabled()) {
-    sendNotification(
-      `${achievementDef.icon} ${achievementDef.title}`,
-      achievementDef.message
-    );
-  }
-  
+
   return { id, ...achievementDef };
 };
 
