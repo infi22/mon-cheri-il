@@ -62,7 +62,7 @@ const ItemIcon: React.FC<{category: string}> = ({ category }) => {
     return <span className="mr-2">{icons[category] || '▫️'}</span>
 }
 
-const buildShoppingUrl = (item: { name: string; color: string; category: string }): string => {
+const buildShoppingUrl = (item: { name: string; color: string }): string => {
     const query = `${item.name} ${item.color}`.trim();
     return `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(query)}`;
 };
@@ -382,9 +382,9 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
         
         {/* Shopping Links - Always Visible */}
         <div className="flex flex-wrap gap-2 mb-4">
-            {outfit.items.map((item, index) => (
+            {outfit.items.map((item) => (
                 <a
-                    key={index}
+                    key={item.name}
                     href={item.link || buildShoppingUrl(item)}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -408,8 +408,8 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
         
         <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isDetailsExpanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
             <ul className="space-y-3 mb-6">
-                {outfit.items.map((item, index) => (
-                    <li key={index} className="flex flex-col text-sm">
+                {outfit.items.map((item) => (
+                    <li key={item.name} className="flex flex-col text-sm">
                          <div className="flex justify-between items-baseline">
                              <span className="text-white/90 font-medium">{item.name}</span>
                              <div className="flex items-baseline gap-2">
