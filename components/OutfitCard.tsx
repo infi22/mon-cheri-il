@@ -62,6 +62,11 @@ const ItemIcon: React.FC<{category: string}> = ({ category }) => {
     return <span className="mr-2">{icons[category] || '▫️'}</span>
 }
 
+const buildShoppingUrl = (item: { name: string; color: string; category: string }): string => {
+    const query = `${item.name} ${item.color}`.trim();
+    return `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(query)}`;
+};
+
 const loadingMessages = [
     "Consulting the archives...",
     "Sketching couture concepts...",
@@ -390,7 +395,18 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                     <li key={index} className="flex flex-col text-sm">
                          <div className="flex justify-between items-baseline">
                              <span className="text-white/90 font-medium">{item.name}</span>
-                             {item.price_estimate && <span className="text-white/40 text-xs">${item.price_estimate}</span>}
+                             <div className="flex items-baseline gap-2">
+                                 {item.price_estimate && <span className="text-white/40 text-xs">${item.price_estimate}</span>}
+                                 <a
+                                     href={item.link || buildShoppingUrl(item)}
+                                     target="_blank"
+                                     rel="noopener noreferrer"
+                                     onClick={(e) => e.stopPropagation()}
+                                     className="text-gold-400/70 hover:text-gold-400 text-[10px] uppercase tracking-widest font-bold transition-colors"
+                                 >
+                                     Shop →
+                                 </a>
+                             </div>
                          </div>
                          <div className="text-white/50 text-xs mt-0.5 font-light">
                              {item.designer && <span className="text-gold-400/80">{item.designer}</span>}
