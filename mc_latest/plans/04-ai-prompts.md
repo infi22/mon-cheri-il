@@ -1,104 +1,134 @@
 # 04 — AI Prompt Localization (BRAND-LOCKED)
 
 ## Goal
-The Israeli clone's AI prompts MUST:
-- Output Hebrew text
-- Use ONLY brands verified on Terminal X (see `mc_latest/brands/terminal-x.ts`)
-- Use ₪ pricing
-- **NEVER suggest a brand that isn't sold on terminalx.com**
+The Israeli clone keeps the **same prompt philosophy/ideology in English**
+(so Gemini 2.5 Flash doesn't get confused). Only the AI's **output text**
+comes back in Hebrew. The app/web renders everything RTL in Hebrew.
+
+## Key Principle
+
+```
+PROMPT  → English (same style, same Camus/Sartre ideology, same structure)
+OUTPUT  → Hebrew text fields (name, description, reason, comic_relief)
+         English brand names in "designer" field (must match TX list exactly)
+```
 
 ## ⚠️ CRITICAL: Brand Enforcement
 
-The #1 rule of the Israeli clone: **no outside gear.**
+The #1 rule: **no outside gear.** Every item must be from Terminal X.
 
-Every outfit item the AI generates must come from a brand in the
-`TERMINAL_X_BRANDS` array. The prompt includes a hard enforcement block:
+The enforcement block is injected into EVERY prompt, written in clear English:
 
 ```
-⚠️ חוק בלתי ניתן לשבירה: השתמש אך ורק במותגים הבאים.
-אסור להציע מותג שלא ברשימה.
-כל פריט חייב להיות ניתן לרכישה באתר Terminal X ישראל.
+UNBREAKABLE RULE — BRAND RESTRICTION:
+You may ONLY use brands from the approved list below. Do NOT suggest, invent,
+or reference ANY brand not on this list. Every single item you suggest MUST be
+purchasable on Terminal X Israel (terminalx.com). If you are unsure whether a
+brand is on the list — do NOT use it.
 
-מותגים מאושרים:
+APPROVED BRANDS (Terminal X Israel inventory):
 47 Brand · Adidas · Aerie · Aldo · AllSaints · Alo Yoga · Alpha ·
-Altra · American Eagle · Asics · Autry · Aviator Nation · Banana
-Republic · Benetton · Billabong · Bimba Y Lola · Birkenstock ·
-Blundstone · Brooks · Burberry · Calvin Klein · Carhartt WIP ·
-Champion · Clarks · Columbia · Converse · Crocs · Cruyff · Desigual ·
-Diadora · Dickies · Dior · DKNY · Dolce & Gabbana · Dr. Martens ·
-Eastpak · Fendi · Fila · Fossil · FOX · FOX Home · Fred Perry ·
-Gant · Gap · Goorin Bros · Gottex · Guess · Hackett London ·
-Havaianas · Helly Hansen · Herschel · Hey Dude · Hoka · Hugo ·
-Hunter · Jack & Jones · JanSport · Jordan · Kipling · Lacoste ·
-Laline · Lee · Levi's · Mango · Michael Kors · Minene · Nautica ·
-New Balance · New Era · Nike · Noisy May · Oakley · Old Navy ·
-On Running · O'Neill · ONLY · Palladium · Pepe Jeans · Prada ·
-Puma · Quiksilver · Ralph Lauren · Saucony · Shilav · Terminal X ·
-Terminal X Kids · The Children's Place · The North Face · Timberland ·
-Tommy Hilfiger · Tory Burch · UGG · Under Armour · Uniqlo ·
-Valentino · Vans · Veja · Vero Moda · Versace · Volcom · Wrangler ·
-Yanga · Yves Saint Laurent · Zadig & Voltaire
+Altra · American Eagle · Asics · Autry · Aviator Nation · ...
+[full list from terminal-x.ts]
 
-🚫 אל תמציא מותגים. אל תציע מותגים מבחוץ. רק מהרשימה למעלה.
+VIOLATIONS: Do NOT invent brand names. Do NOT suggest brands from outside this
+list. Do NOT use fictional designer names. ONLY the brands listed above.
+
+OUTPUT LANGUAGE: Return all user-facing text fields (name, description, reason,
+comic_relief) in Hebrew. But the "designer" field must use the brand's English
+name exactly as it appears in the approved list above.
+
+CURRENCY: All price_estimate values must be in ₪ (ILS/NIS).
 ```
 
 ## Double Enforcement: Server-Side Validation
 
-After the AI returns its JSON response, the server validates:
+After the AI returns JSON, the server validates every brand:
 
 ```typescript
-import { isBrandAllowed } from '../mc_latest/brands/terminal-x';
+import { isBrandAllowed, getTerminalXSearchUrl } from '../mc_latest/brands/terminal-x';
 
-// Post-process AI response
 for (const outfit of response.outfits) {
   for (const item of outfit.items) {
     if (item.designer && !isBrandAllowed(item.designer)) {
-      // Replace with closest Terminal X alternative or remove designer
-      item.designer = findClosestAllowedBrand(item.designer) ?? 'Terminal X';
+      item.designer = 'Terminal X';  // fallback to house brand
     }
-    // Force all shopping links to Terminal X
     item.link = getTerminalXSearchUrl(`${item.designer} ${item.name}`);
   }
 }
 ```
 
-## Prompt Modifications
+## What Stays the Same in the Prompt (English)
 
-**1. Brand instructions (replaces fictional houses)**
+These sections from the international version carry over unchanged:
+
+- **Gender detection** — "CRITICAL FIRST TASK: detect gender presentation"
+- **Styling philosophy** — Camus/Sartre existential styling ideology
+- **Outfit structure** — 3 looks (Premium, Contemporary, Trend)
+- **Facial analysis** — emotion score, comic relief
+- **Style DNA** — trait scores, brand affinities
+- **JSON format** — same schema, same field names
+- **Safety notes** — same age-appropriate guidelines
+
+## What Changes in the Prompt (English instructions, different content)
+
+### 1. Brand Section
 ```
-השתמש אך ורק במותגים הזמינים בטרמינל X ישראל.
-לכל פריט — ציין את שם המותג בשדה "designer".
+// REPLACE fictional houses with:
+"Channel real brands available on Terminal X Israel. For each item,
+set the 'designer' field to one of the approved brands listed above.
+Match brand DNA to outfit style:
+- Premium Edition: Ralph Lauren, Calvin Klein, Tommy Hilfiger, Burberry, AllSaints
+- Contemporary Classic: Mango, Banana Republic, Gant, Lacoste, Fred Perry
+- Trend Accent: Nike, Adidas, Vans, Converse, FOX, Champion, Fila"
 ```
 
-**2. Price format**
+### 2. Price Format
 ```
-הערכות מחיר בשקלים (₪). דוגמה: ₪149, ₪299, ₪549
-```
-
-**3. Cultural context**
-```
-עיצוב לשוק הישראלי — סגנון רחוב תל אביבי,
-התחשבות באקלים ים תיכוני, רגישות אופנתית מקומית
+"Price estimates in ₪ (ILS). Realistic Terminal X pricing:
+- Premium items: ₪500–₪2,000
+- Mid-range items: ₪150–₪500
+- Budget items: ₪50–₪200"
 ```
 
-**4. Output language**
+### 3. Cultural Context
 ```
-החזר את כל שדות הטקסט (name, description, reason) בעברית
+"Style for the Israeli market — Tel Aviv street style, Mediterranean
+climate (hot summers, mild winters), local fashion sensibility.
+Israel is beach-culture heavy — sandals, light fabrics, and swim-ready
+accessories are relevant year-round."
 ```
 
-**5. Sizing**
+### 4. Output Language
 ```
-מידות לפי תקן ישראלי/אירופי
+"Return all user-facing text fields (name, description, reason,
+comic_relief) in Hebrew (עברית). The 'designer' field stays in English."
+```
+
+### 5. Sizing
+```
+"Use Israeli/EU sizing conventions."
 ```
 
 ## Price Tiers (Terminal X realistic)
 
-| Style | Price Range |
-|-------|------------|
-| Premium Edition (מהדורת פרימיום) | ₪800–₪2,000+ |
-| Contemporary (קלאסי עכשווי) | ₪200–₪600 |
-| Trend Accent (מגמה) | ₪80–₪350 |
+| Style | International (€) | Israeli (₪) |
+|-------|-------------------|-------------|
+| Premium Edition | €5,000+ | ₪800–₪2,000 |
+| Contemporary | €500–€2,000 | ₪200–₪600 |
+| Trend Accent | €100–€500 | ₪80–₪350 |
 
-Note: "Luxury Edition" becomes "Premium Edition" (מהדורת פרימיום)
-since Terminal X doesn't carry ₪5,000+ haute couture — the most
-expensive items are Ralph Lauren, Burberry, Versace at ₪800–₪2,000.
+Note: "Luxury Edition" → "Premium Edition" (מהדורת פרימיום) since
+Terminal X's ceiling is Burberry/Versace accessories, not €5k couture.
+
+## Summary
+
+| Aspect | What language? |
+|--------|---------------|
+| Gemini prompt instructions | English |
+| Styling philosophy/ideology | English (same as international) |
+| Brand enforcement block | English |
+| AI output: name, description, reason | Hebrew |
+| AI output: designer field | English (brand name) |
+| AI output: price_estimate | ₪ (ILS) |
+| App UI rendering | Hebrew RTL |

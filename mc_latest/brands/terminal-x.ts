@@ -207,16 +207,28 @@ export function isBrandAllowed(brandName: string): boolean {
 /**
  * AI PROMPT ENFORCEMENT BLOCK — inject this into every Gemini prompt
  * for the Israeli clone to prevent outside brand suggestions.
+ *
+ * NOTE: Prompt is in ENGLISH so Gemini 2.5 Flash doesn't get confused.
+ * Only the AI's OUTPUT text (name, description, reason) should be in Hebrew.
  */
 export const BRAND_ENFORCEMENT_PROMPT = `
-⚠️ חוק בלתי ניתן לשבירה: השתמש אך ורק במותגים הבאים. אסור להציע מותג שלא ברשימה.
-כל פריט חייב להיות ניתן לרכישה באתר Terminal X ישראל (terminalx.com).
-אם אתה לא בטוח שמותג נמצא ברשימה — אל תשתמש בו.
+UNBREAKABLE RULE — BRAND RESTRICTION:
+You may ONLY use brands from the approved list below. Do NOT suggest, invent,
+or reference ANY brand not on this list. Every single item you suggest MUST be
+purchasable on Terminal X Israel (terminalx.com). If you are unsure whether a
+brand is on the list — do NOT use it.
 
-מותגים מאושרים:
+APPROVED BRANDS (Terminal X Israel inventory):
 ${TERMINAL_X_BRANDS.map(b => b.name).join(' · ')}
 
-🚫 אל תמציא מותגים. אל תציע מותגים מבחוץ. רק מהרשימה למעלה.
+VIOLATIONS: Do NOT invent brand names. Do NOT suggest brands from outside this
+list. Do NOT use fictional designer names. ONLY the brands listed above.
+
+OUTPUT LANGUAGE: Return all user-facing text fields (name, description, reason,
+comic_relief) in Hebrew (עברית). But the "designer" field must use the brand's
+English name exactly as it appears in the approved list above.
+
+CURRENCY: All price_estimate values must be in ₪ (ILS/NIS). Examples: ₪149, ₪299, ₪549.
 `;
 
 // ════════════════════════════════════════════════════════════════
