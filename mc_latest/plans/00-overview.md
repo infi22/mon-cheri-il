@@ -1,60 +1,60 @@
 # 00 — Architecture Overview
 
-## How International vs Israeli Branch Works
+## Approach: EXACT CLONE in Hebrew
+
+**This is NOT a locale toggle.** This is a separate Hebrew app — an exact clone
+of the international Mon Cheri, but fully in Hebrew RTL with Terminal X URLs.
+
+Same features, same flow, same design — just:
+- **Hebrew UI** (right-to-left, all text in עברית)
+- **Terminal X links** (instead of Google Shopping)
+- **₪ pricing** (instead of €)
+- **Israeli seasons** (Purim, Rosh Hashana, Bat Mitzvah — instead of July 4th, Cinco de Mayo)
+- **Real brands** from Terminal X (instead of fictional designer houses)
+
+## What This Means Technically
+
+Every component, every service, every prompt gets a Hebrew version.
+The app is `dir="rtl"` from the start — no toggle needed.
 
 ```
-/?locale=en   →  International Mode
-/?locale=he   →  Israeli Mode (Terminal X)
+International Mon Cheri  →  English, LTR, fictional brands, Google Shopping
+Israeli Mon Cheri (clone)→  Hebrew, RTL, real TX brands, Terminal X links
 ```
 
-| Aspect | International | Israeli |
-|--------|--------------|---------|
-| Language | English | Hebrew (RTL) |
-| Brands | Fictional (Caviale, Dolce & Banana…) | Real (Nike, FOX, Castro, Mango…) |
-| Shopping | Google Shopping | terminalx.com |
-| Currency | € EUR | ₪ ILS |
-| Seasons | July 4th, Cinco de Mayo, Prom… | Purim, Yom Ha'atzmaut, Bat Mitzvah… |
-| AI output | English text | Hebrew text |
-| Font | Playfair Display + Inter | Playfair Display + Heebo |
-
-## What's Shared (90% of the app)
-
-- Camera / photo upload
-- Gemini AI engine (same model, different prompts)
-- Style DNA system
-- Achievements & tokens
-- Saved looks (localStorage)
-- Premium / free tier
-- Image visualization
-- Core component structure
+Two separate deployments. Shared codebase structure (clone & translate).
 
 ## Execution Order
 
-1. i18n infrastructure → foundation
-2. RTL layout → Hebrew requirement
-3. Brand system → data layer
-4. AI prompt localization → Hebrew + real brands
-5. Terminal X links → shopping
-6. Locale toggle UI → user switch
-7. Israeli seasons → cultural content
+1. **RTL foundation** — set `dir="rtl"`, add Heebo font, flip all CSS
+2. **Translate all UI** — every string in every component → Hebrew
+3. **Replace brands** — fictional houses → real Terminal X brands
+4. **AI prompts in Hebrew** — Gemini outputs Hebrew text, uses real brands, ₪
+5. **Terminal X links** — all shopping buttons → terminalx.com/search
+6. **Israeli seasons** — replace American holidays with Israeli ones
+7. **QA** — verify RTL renders correctly across all views
 
-## File Changes Summary
+## Files to Modify (Every Single One)
 
-| File | Action |
-|------|--------|
-| `services/i18nService.ts` | CREATE |
-| `locales/en.ts` | CREATE |
-| `locales/he.ts` | CREATE |
-| `services/brandService.ts` | CREATE |
-| `index.css` | MODIFY — RTL, Hebrew fonts |
-| `index.html` | MODIFY — dir attribute, Heebo font |
-| `App.tsx` | MODIFY — locale context |
-| `components/Header.tsx` | MODIFY — locale toggle |
-| `components/OutfitCard.tsx` | MODIFY — TX links, ₪ |
-| `components/LandingScreen.tsx` | MODIFY — Hebrew text |
-| `components/SeasonalCollectionsPage.tsx` | MODIFY — IL seasons |
-| `server/geminiService.ts` | MODIFY — locale-aware prompts |
-| `server/index.ts` | MODIFY — accept locale param |
-| `services/geminiService.ts` | MODIFY — pass locale, TX links |
-| `services/trendService.ts` | MODIFY — IL trends |
-| `types.ts` | MODIFY — new SeasonIds, Locale type |
+Since this is a full clone, every file with user-facing text or shopping logic changes:
+
+| File | What Changes |
+|------|-------------|
+| `index.html` | `dir="rtl"` `lang="he"`, Heebo font |
+| `index.css` | RTL-aware CSS (logical properties) |
+| `App.tsx` | All hardcoded strings → Hebrew |
+| `components/*.tsx` | ALL components: Hebrew text, RTL layout |
+| `server/geminiService.ts` | Hebrew prompts, real brands, ₪ |
+| `server/trendService.ts` | Israeli trends + seasons |
+| `services/geminiService.ts` | Terminal X URLs instead of Google Shopping |
+| `services/trendService.ts` | Israeli trends + seasons |
+| `services/achievementService.ts` | Hebrew achievement names |
+| `services/storageService.ts` | Same keys, no change needed |
+| `services/tokenService.ts` | Hebrew milestone messages |
+| `types.ts` | New Israeli SeasonIds |
+
+## Data Sources
+
+- **Brands**: Curated from Terminal X (~42 brands) — see `mc_latest/brands/terminal-x.ts`
+- **Hebrew strings**: Full translation draft — see `mc_latest/locales/he-strings.ts`
+- **Israeli seasons**: 6 new events — see `mc_latest/locales/he-seasons.ts`
