@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>MonChéri Elite Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Cormorant+SC:wght@300;400;600&family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Base tailwind directives are loaded from https://cdn.tailwindcss.com */
+      /* Custom Flash UI styles are in /index.css */
+      html, body {
+        background-color: #050505;
+        color: #ffffff;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* 1. REGISTER THE ANIMATING ANGLE FOR THE TOKEN CARD */
+      @property --gold-angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
+
+      /* HOLOGRAPHIC BUTTON — Animatable custom properties */
+      @property --holo-angle {
+        syntax: '<angle>';
+        initial-value: 0deg;
+        inherits: false;
+      }
+      @property --holo-hue {
+        syntax: '<number>';
+        initial-value: 0;
+        inherits: false;
+      }
+
+      /* 2. THE MONCHÉRI COLOR SPACE */
+      :root {
+        --bg-void: oklch(0.12 0.01 280); /* Deep, almost-black violet */
+        --card-surface: color-mix(in oklch, oklch(0.2 0.02 280) 40%, transparent);
+        --gold-elite: oklch(0.75 0.15 80);
+        --text-muted: oklch(0.6 0.02 280);
+      }
+      body {
+        background-color: var(--bg-void);
+        background-image: radial-gradient(circle at 50% 0%, oklch(0.18 0.05 280) 0%, transparent 50%);
+      }
+      /* 3. THE STAT CARDS (Smoked Glass) */
+      .mc-stat-card {
+        background: var(--card-surface);
+        backdrop-filter: blur(24px);
+        border: 1px solid color-mix(in oklch, white 5%, transparent);
+        border-radius: 12px;
+        padding: 2rem;
+        transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+        &:hover {
+          transform: translateY(-4px);
+          background: color-mix(in oklch, oklch(0.25 0.03 280) 60%, transparent);
+        }
+      }
+      /* 4. THE ELITE TOKEN CARD (Living Gradient) */
+      .mc-token-card {
+        position: relative;
+        background: var(--bg-void);
+        border-radius: 12px;
+        padding: 2rem;
+        z-index: 1;
+        /* The living border injected via pseudo-element */
+        &::before {
+          content: "";
+          position: absolute;
+          inset: -2px;
+          border-radius: 14px;
+          background: conic-gradient(
+            from var(--gold-angle),
+            color-mix(in oklch, var(--gold-elite) 20%, transparent),
+            var(--gold-elite),
+            color-mix(in oklch, var(--gold-elite) 20%, transparent)
+          );
+          z-index: -1;
+          animation: elite-spin 6s linear infinite;
+        }
+      }
+      /* 5. THE ACHIEVEMENT GRID (Scroll-Driven Stagger) */
+      .mc-achievement-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+      .mc-achievement-card {
+        background: var(--card-surface);
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid color-mix(in oklch, white 3%, transparent);
+
+        /* The Native Scroll Reveal */
+        animation: achievement-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 30%;
+      }
+      /* KEYFRAMES */
+      @keyframes elite-spin {
+        to { --gold-angle: 360deg; }
+      }
+      @keyframes achievement-reveal {
+        from {
+          opacity: 0;
+          transform: translateY(40px) scale(0.95) rotateX(-10deg);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1) rotateX(0deg);
+          filter: blur(0px);
+        }
+      }
+      /* 6. LIVING GRADIENT MONOGRAM ICON */
+      .mc-icon-living {
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(135deg, var(--gold-elite), oklch(0.9 0.1 80));
+        -webkit-mask-image: url('/assets/icons/mc-monogram-thin.svg');
+        mask-image: url('/assets/icons/mc-monogram-thin.svg');
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+      }
+      /* 7. LOCKED ACHIEVEMENT CARD — OBSIDIAN GLASS */
+      .mc-achievement-card[data-locked="true"] {
+        background: color-mix(in oklch, var(--bg-void) 85%, transparent);
+        backdrop-filter: blur(16px) brightness(0.6) grayscale(80%);
+        -webkit-backdrop-filter: blur(16px) brightness(0.6) grayscale(80%);
+        box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.5);
+        border: 1px solid color-mix(in oklch, white 2%, transparent);
+        color: color-mix(in oklch, var(--text-muted) 40%, transparent);
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      /* 8. LOCKED CARD — DORMANT MICRO-INTERACTION */
+      .mc-achievement-card[data-locked="true"]:hover {
+        backdrop-filter: blur(20px) brightness(0.7) grayscale(60%);
+        -webkit-backdrop-filter: blur(20px) brightness(0.7) grayscale(60%);
+        transform: translateY(-2px);
+        box-shadow:
+          inset 0 4px 15px rgba(0, 0, 0, 0.4),
+          0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 1px solid color-mix(in oklch, var(--gold-elite) 10%, transparent);
+      }
+      /* 9. PADLOCK ICON — GUNMETAL SVG MASK */
+      .mc-achievement-card[data-locked="true"] .mc-lock-icon {
+        width: 20px;
+        height: 20px;
+        margin: 0 auto 10px;
+        background: linear-gradient(135deg, oklch(0.4 0.01 280), oklch(0.2 0.01 280));
+        mask-image: url('/assets/icons/padlock-thin.svg');
+        -webkit-mask-image: url('/assets/icons/padlock-thin.svg');
+        mask-size: contain;
+        -webkit-mask-size: contain;
+        mask-repeat: no-repeat;
+        -webkit-mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-position: center;
+      }
+      /* 10. METALLIC TOKEN BADGE — BASE */
+      .mc-achievement-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow:
+          inset 0 2px 4px rgba(255, 255, 255, 0.3),
+          inset 0 -2px 6px rgba(0, 0, 0, 0.6),
+          0 4px 10px rgba(0, 0, 0, 0.4);
+      }
+      /* 11. GOLD TIER — BRUSHED METAL CONIC */
+      .mc-achievement-badge[data-tier="gold"] {
+        background: conic-gradient(
+          from 135deg,
+          oklch(0.7 0.15 80) 0%,
+          oklch(0.9 0.1 85) 15%,
+          oklch(0.6 0.15 75) 30%,
+          oklch(0.8 0.15 80) 50%,
+          oklch(0.9 0.1 85) 65%,
+          oklch(0.6 0.15 75) 85%,
+          oklch(0.7 0.15 80) 100%
+        );
+        color: oklch(0.2 0.05 80);
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+        border: 1px solid oklch(0.8 0.15 80);
+      }
+      /* 12. OBSIDIAN RECOVERY — LOCKED CARD (CLASS-BASED) */
+      .mc-achievement-card-locked {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: rgba(255, 255, 255, 0.15);
+      }
+      /* 13. LOCKED CARD — TEASE HOVER */
+      .mc-achievement-card-locked:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.25);
+        cursor: not-allowed;
+      }
+      /* 14. EMPTY STATE — THE DISPLAY CASE */
+      .mc-empty-state-container {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px dashed rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 4rem 2rem;
+        text-align: center;
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      /* 15. EMPTY STATE — HOVER PHYSICS */
+      .mc-empty-state-container:hover {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed color-mix(in oklch, var(--gold-elite) 40%, transparent);
+        transform: translateY(-2px);
+      }
+      /* 16. EMPTY STATE — SILVER HANGER ICON */
+      .mc-empty-hanger-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 1.5rem;
+        background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+        mask-image: url('/assets/icons/hanger-thin.svg');
+        -webkit-mask-image: url('/assets/icons/hanger-thin.svg');
+        mask-size: contain;
+        -webkit-mask-size: contain;
+        mask-repeat: no-repeat;
+        -webkit-mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-position: center;
+      }
+      /* 17. EMPTY STATE — TYPOGRAPHIC HIERARCHY */
+      .mc-empty-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+      .mc-empty-subtitle {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.4);
+        max-width: 40ch;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+      /* 18. BRAND ANCHOR — MASKED LIPS WITH ELITE GLOW */
+      .mc-brand-anchor {
+        width: 54px;
+        height: 38px;
+        background: linear-gradient(135deg, oklch(0.7 0.25 350), oklch(0.4 0.2 350));
+        mask-image: url('/assets/icons/mc-lips-logo.svg');
+        -webkit-mask-image: url('/assets/icons/mc-lips-logo.svg');
+        mask-size: contain;
+        -webkit-mask-size: contain;
+        mask-repeat: no-repeat;
+        -webkit-mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-position: center;
+        filter: drop-shadow(0 4px 10px rgba(255, 20, 147, 0.2));
+        transition: transform 0.3s cubic-bezier(0.2, 1, 0.3, 1);
+      }
+      .mc-brand-anchor:hover {
+        transform: scale(1.08) rotate(-3deg);
+        filter: drop-shadow(0 6px 15px rgba(255, 20, 147, 0.35));
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "serif"],
+              display: ['"Playfair Display"', "serif"],
+              luxury: ['"Cormorant SC"', "serif"],
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              gold: {
+                500: "#bda37e",
+                600: "#a78f6c",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <script type="module" crossorigin src="/assets/index-BjZZ-UOs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CfRTx5eR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
