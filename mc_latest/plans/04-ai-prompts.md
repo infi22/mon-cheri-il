@@ -1,53 +1,124 @@
-# 04 — AI Prompt Localization (BRAND-LOCKED)
+# 04 — AI Prompts (BRAND-LOCKED to Terminal X)
 
-## Goal
-The Israeli clone keeps the **same prompt philosophy/ideology in English**
-(so Gemini 2.5 Flash doesn't get confused). Only the AI's **output text**
-comes back in Hebrew. The app/web renders everything RTL in Hebrew.
-
-## Key Principle
+## Architecture: Mother vs Kid
 
 ```
-PROMPT  → English (same style, same Camus/Sartre ideology, same structure)
-OUTPUT  → Hebrew text fields (name, description, reason, comic_relief)
-         English brand names in "designer" field (must match TX list exactly)
+Mon Chéri (mother app)     →  The engine. English prompts. Worldwide data.
+Israeli Clone (this kid)   →  SAME engine. SAME English prompts.
+                              BUT: brand list swapped to Terminal X ONLY.
+                              User-facing output rendered in Hebrew RTL.
 ```
 
-## ⚠️ CRITICAL: Brand Enforcement
+**The engine is identical.** Same Gemini 2.5 Flash. Same prompt ideology.
+Same Camus/Sartre philosophy. Same JSON schema. Same everything.
 
-The #1 rule: **no outside gear.** Every item must be from Terminal X.
+Two differences only:
+1. **Brand list**: fictional houses → Terminal X verified brands
+2. **User-facing text**: AI returns Hebrew in output fields so the UI can display it
 
-The enforcement block is injected into EVERY prompt, written in clear English:
+The engine itself NEVER runs in Hebrew. It runs in English, same as the mother app.
+
+## What Is "The Engine" (unchanged, English)
+
+Everything inside `server/geminiService.ts` stays English:
+
+- Gender detection logic
+- Styling philosophy / existential ideology
+- Outfit structure (3 looks)
+- Facial analysis (emotion score 0-10)
+- Comic relief generation
+- Style DNA trait scoring
+- JSON output schema & field names
+- Safety notes (age-appropriate)
+- Cinema Couture era prompts
+- Seasonal collection prompts
+- Critique / rating logic
+- Image visualization prompts
+
+**None of this changes language.** It's all English prompt engineering.
+
+## What Changes (2 things only)
+
+### Change 1: Brand List Swap
+
+The mother app has this in the prompt:
+```
+"Channel these fictional Italian/Parisian houses:
+Caviale, Sessanta Nove, Vanità, Oro Serpente, Dolce & Banana,
+Casa Medusa, Deux Cé, Rive Gauche, La Ligne..."
+```
+
+The Israeli kid replaces ONLY this section with:
+```
+"Channel real brands available on Terminal X Israel.
+For each item, set the 'designer' field to one of these approved brands.
+
+APPROVED BRANDS (Terminal X Israel — the ONLY source):
+47 Brand · Adidas · Aerie · Aldo · AllSaints · Alo Yoga · ...
+[full list injected from terminal-x.ts BRAND_ENFORCEMENT_PROMPT]
+
+Match brand DNA to outfit style:
+- Premium Edition: Ralph Lauren, Calvin Klein, Tommy Hilfiger, Burberry, AllSaints
+- Contemporary Classic: Mango, Banana Republic, Gant, Lacoste, Fred Perry
+- Trend Accent: Nike, Adidas, Vans, Converse, FOX, Champion, Fila
+
+You may NOT use any brand outside this list. No exceptions.
+No fictional brands. No worldwide brands not on Terminal X.
+If unsure — use Terminal X (house brand) as fallback."
+```
+
+### Change 2: Output Language Instruction
+
+One extra line appended to the prompt:
+```
+"Return all user-facing text fields (name, description, reason,
+comic_relief) in Hebrew (עברית). The 'designer' field stays in
+English exactly as listed in the approved brands above.
+Price estimates in ₪ (ILS). Examples: ₪149, ₪299, ₪549."
+```
+
+That's it. The engine doesn't know or care it's "Israeli" — it just
+gets a different brand list and one output-language instruction.
+
+## Data Flow
 
 ```
-UNBREAKABLE RULE — BRAND RESTRICTION:
-You may ONLY use brands from the approved list below. Do NOT suggest, invent,
-or reference ANY brand not on this list. Every single item you suggest MUST be
-purchasable on Terminal X Israel (terminalx.com). If you are unsure whether a
-brand is on the list — do NOT use it.
-
-APPROVED BRANDS (Terminal X Israel inventory):
-47 Brand · Adidas · Aerie · Aldo · AllSaints · Alo Yoga · Alpha ·
-Altra · American Eagle · Asics · Autry · Aviator Nation · ...
-[full list from terminal-x.ts]
-
-VIOLATIONS: Do NOT invent brand names. Do NOT suggest brands from outside this
-list. Do NOT use fictional designer names. ONLY the brands listed above.
-
-OUTPUT LANGUAGE: Return all user-facing text fields (name, description, reason,
-comic_relief) in Hebrew. But the "designer" field must use the brand's English
-name exactly as it appears in the approved list above.
-
-CURRENCY: All price_estimate values must be in ₪ (ILS/NIS).
+┌─────────────────────────────────────────────────────┐
+│  SERVER (English engine — identical to mother app)  │
+│                                                     │
+│  1. Receive photo + metadata from client            │
+│  2. Build prompt (English, same ideology)            │
+│  3. Swap brand section → Terminal X list only        │
+│  4. Append "output in Hebrew, prices in ₪"          │
+│  5. Send to Gemini 2.5 Flash                        │
+│  6. Receive JSON response                           │
+│  7. VALIDATE: check every designer against          │
+│     ALLOWED_BRAND_NAMES — reject outsiders          │
+│  8. Force all links → terminalx.com/search?q=...   │
+│  9. Return to client                                │
+└─────────────────────────────────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────────────────────────┐
+│  CLIENT (Hebrew RTL wrapper — what user sees)       │
+│                                                     │
+│  - dir="rtl", lang="he"                             │
+│  - All UI labels in Hebrew                          │
+│  - Displays Hebrew text from AI output fields       │
+│  - Shopping buttons → Terminal X links              │
+│  - Prices shown in ₪                                │
+│  - Israeli seasonal events                          │
+└─────────────────────────────────────────────────────┘
 ```
 
-## Double Enforcement: Server-Side Validation
+## Server-Side Brand Validation (safety net)
 
-After the AI returns JSON, the server validates every brand:
+Even if Gemini slips and suggests an outside brand, the server catches it:
 
 ```typescript
 import { isBrandAllowed, getTerminalXSearchUrl } from '../mc_latest/brands/terminal-x';
 
+// Post-process every AI response
 for (const outfit of response.outfits) {
   for (const item of outfit.items) {
     if (item.designer && !isBrandAllowed(item.designer)) {
@@ -58,77 +129,24 @@ for (const outfit of response.outfits) {
 }
 ```
 
-## What Stays the Same in the Prompt (English)
-
-These sections from the international version carry over unchanged:
-
-- **Gender detection** — "CRITICAL FIRST TASK: detect gender presentation"
-- **Styling philosophy** — Camus/Sartre existential styling ideology
-- **Outfit structure** — 3 looks (Premium, Contemporary, Trend)
-- **Facial analysis** — emotion score, comic relief
-- **Style DNA** — trait scores, brand affinities
-- **JSON format** — same schema, same field names
-- **Safety notes** — same age-appropriate guidelines
-
-## What Changes in the Prompt (English instructions, different content)
-
-### 1. Brand Section
-```
-// REPLACE fictional houses with:
-"Channel real brands available on Terminal X Israel. For each item,
-set the 'designer' field to one of the approved brands listed above.
-Match brand DNA to outfit style:
-- Premium Edition: Ralph Lauren, Calvin Klein, Tommy Hilfiger, Burberry, AllSaints
-- Contemporary Classic: Mango, Banana Republic, Gant, Lacoste, Fred Perry
-- Trend Accent: Nike, Adidas, Vans, Converse, FOX, Champion, Fila"
-```
-
-### 2. Price Format
-```
-"Price estimates in ₪ (ILS). Realistic Terminal X pricing:
-- Premium items: ₪500–₪2,000
-- Mid-range items: ₪150–₪500
-- Budget items: ₪50–₪200"
-```
-
-### 3. Cultural Context
-```
-"Style for the Israeli market — Tel Aviv street style, Mediterranean
-climate (hot summers, mild winters), local fashion sensibility.
-Israel is beach-culture heavy — sandals, light fabrics, and swim-ready
-accessories are relevant year-round."
-```
-
-### 4. Output Language
-```
-"Return all user-facing text fields (name, description, reason,
-comic_relief) in Hebrew (עברית). The 'designer' field stays in English."
-```
-
-### 5. Sizing
-```
-"Use Israeli/EU sizing conventions."
-```
-
 ## Price Tiers (Terminal X realistic)
 
-| Style | International (€) | Israeli (₪) |
-|-------|-------------------|-------------|
+| Style | Mother App (€) | Israeli Kid (₪) |
+|-------|---------------|-----------------|
 | Premium Edition | €5,000+ | ₪800–₪2,000 |
 | Contemporary | €500–€2,000 | ₪200–₪600 |
 | Trend Accent | €100–€500 | ₪80–₪350 |
 
-Note: "Luxury Edition" → "Premium Edition" (מהדורת פרימיום) since
-Terminal X's ceiling is Burberry/Versace accessories, not €5k couture.
+## Summary: What's English, What's Hebrew
 
-## Summary
-
-| Aspect | What language? |
-|--------|---------------|
-| Gemini prompt instructions | English |
-| Styling philosophy/ideology | English (same as international) |
-| Brand enforcement block | English |
-| AI output: name, description, reason | Hebrew |
-| AI output: designer field | English (brand name) |
-| AI output: price_estimate | ₪ (ILS) |
-| App UI rendering | Hebrew RTL |
+| Layer | Language | Notes |
+|-------|----------|-------|
+| Gemini prompt (the engine) | **English** | Identical to mother app |
+| Styling philosophy | **English** | Same Camus/Sartre ideology |
+| Brand enforcement block | **English** | Terminal X list only |
+| JSON schema / field names | **English** | Same as mother app |
+| AI output: `designer` | **English** | Brand name from TX list |
+| AI output: `name`, `description`, `reason` | **Hebrew** | For user display |
+| AI output: `price_estimate` | **₪** | ILS currency |
+| Client UI: labels, buttons, headings | **Hebrew** | RTL wrapper |
+| Shopping links | **terminalx.com** | Not Google Shopping |
