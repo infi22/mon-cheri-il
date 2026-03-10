@@ -30,26 +30,26 @@ interface OutfitCardProps {
 }
 
 const STYLE_META = {
-  'Luxury Edition': { icon: '💎', title: 'Luxury Edition' },
-  'Contemporary Classic': { icon: '🏛️', title: 'Contemporary Classic' },
-  'Trend Accent': { icon: '🔥', title: 'Trend Accent' },
-  'Future Forward': { icon: '🚀', title: 'Future Forward' },
-  'Halloween Couture': { icon: '🎃', title: 'Halloween Couture' },
-  'Winter Éclat': { icon: '❄️', title: 'Winter Éclat' },
-  "Valentine's Romance": { icon: '💕', title: "Valentine's Romance" },
-  'Spring Bloom': { icon: '🌸', title: 'Spring Bloom' },
-  'Summer Radiance': { icon: '☀️', title: 'Summer Radiance' },
-  'NYE Glamour': { icon: '🥂', title: 'NYE Glamour' },
-  'Expression Couture': { icon: '🎭', title: 'Expression Couture' },
+  'Luxury Edition': { icon: '💎', title: 'מהדורת יוקרה' },
+  'Contemporary Classic': { icon: '🏛️', title: 'קלאסי עכשווי' },
+  'Trend Accent': { icon: '🔥', title: 'מגמה' },
+  'Future Forward': { icon: '🚀', title: 'פיוצ׳ר פורוורד' },
+  'Halloween Couture': { icon: '🎃', title: 'קוטור האלווין' },
+  'Winter Éclat': { icon: '❄️', title: 'זוהר חורפי' },
+  "Valentine's Romance": { icon: '💕', title: 'רומנטיקה של ולנטיינז' },
+  'Spring Bloom': { icon: '🌸', title: 'פריחת אביב' },
+  'Summer Radiance': { icon: '☀️', title: 'זוהר קיצי' },
+  'NYE Glamour': { icon: '🥂', title: 'גלאמור סילבסטר' },
+  'Expression Couture': { icon: '🎭', title: 'קוטור הבעה' },
 };
 
 const trendsetterSynonyms = [
-  'Runway Ready',
-  'Avant-Garde',
-  'Couture Vision',
-  'Editorial Look',
-  'Style Edit',
-  'Future Classic'
+  'מוכן למסלול',
+  'אוונגרד',
+  'חזון קוטור',
+  'לוק אדיטוריאלי',
+  'עריכת סטייל',
+  'קלאסיקה עתידית'
 ];
 
 const ItemIcon: React.FC<{category: string}> = ({ category }) => {
@@ -62,24 +62,24 @@ const ItemIcon: React.FC<{category: string}> = ({ category }) => {
     return <span className="mr-2">{icons[category] || '▫️'}</span>
 }
 
-const buildShoppingUrl = (item: { name: string; color: string }): string => {
-    const query = `${item.name} ${item.color}`.trim();
-    return `https://www.google.com/search?tbm=shop&q=${encodeURIComponent(query)}`;
+const buildShoppingUrl = (item: { name: string; color: string; designer?: string }): string => {
+    const query = item.designer ? `${item.designer} ${item.name}` : item.name;
+    return `https://www.terminalx.com/search?q=${encodeURIComponent(query)}`;
 };
 
 const loadingMessages = [
-    "Consulting the archives...",
-    "Sketching couture concepts...",
-    "Draping the digital mannequin...",
-    "Tailoring your virtual look...",
-    "Dialing the fashion houses...",
-    "Polishing the pixels...",
-    "Finalizing the fitting...",
-    "Unleashing our inner editor...",
-    "Beaming down a new look...",
-    "Weaving some code couture...",
-    "Rendering the runway...",
-    "Warming up the AI's sketchbook...",
+    "מתייעצים עם הארכיון...",
+    "משרטטים קונספטים...",
+    "עוטפים את המנקן הדיגיטלי...",
+    "תופרים את הלוק שלכם...",
+    "מחייגים לבתי האופנה...",
+    "מצחצחים פיקסלים...",
+    "גומרים את המדידה...",
+    "משחררים את העורך הפנימי...",
+    "מקרינים לוק חדש...",
+    "אורגים קוטור דיגיטלי...",
+    "מרנדרים את המסלול...",
+    "מחממים את הסקיצבוק של ה-AI...",
 ];
 
 const OutfitCard: React.FC<OutfitCardProps> = ({ 
@@ -291,12 +291,12 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
             {!canVizProp && (
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/40 backdrop-blur-[2px]">
                 <span className="text-4xl mb-3 drop-shadow-lg">🔒</span>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-white/90 font-bold mb-3">Elite Preview</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-white/90 font-bold mb-3">תצוגת פרימיום</p>
                 <button
                   onClick={(e) => { e.stopPropagation(); onPremiumRequired?.(); }}
                   className="px-5 py-2 rounded-full bg-gradient-to-r from-gold-500 to-amber-600 text-black text-xs font-bold uppercase tracking-widest hover:scale-105 transition-transform shadow-lg shadow-amber-500/30"
                 >
-                  Unlock
+                  שדרגו
                 </button>
               </div>
             )}
@@ -306,7 +306,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
         ) : (
           <div className="text-center p-4 text-gray-500 font-light">
               <span className="text-4xl opacity-50">📸</span>
-              <p className="text-xs mt-2 tracking-widest uppercase">No Preview</p>
+              <p className="text-xs mt-2 tracking-widest uppercase">אין תצוגה</p>
           </div>
         )}
         
@@ -329,7 +329,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
         {/* Error State */}
         {visualizeError && !isVisualizing && (
            <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-black/80 backdrop-blur-sm z-10">
-            <p className="font-serif italic text-red-300">Visualization Failed</p>
+            <p className="font-serif italic text-red-300">הדמיה נכשלה</p>
             <p className="mt-1 text-[10px] text-red-400/80 uppercase tracking-widest">{visualizeError}</p>
           </div>
         )}
@@ -341,7 +341,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                 disabled={isVisualizing}
                 className="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all hover:scale-105"
             >
-                {isVisualizing ? 'Wait' : (!canVizProp && !visualizedImage) ? 'Unlock' : visualizedImage ? 'Redo' : 'Visualize'}
+                {isVisualizing ? 'רגע' : (!canVizProp && !visualizedImage) ? 'שדרגו' : visualizedImage ? 'שוב' : 'הדמיה'}
             </button>
         </div>
       </div>
@@ -402,7 +402,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
           onClick={(e) => { e.stopPropagation(); setIsDetailsExpanded(!isDetailsExpanded); }}
           className="group flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors mb-4 w-fit"
         >
-          <span>Outfit Details</span>
+          <span>פרטי הלוק</span>
           <span className={`transition-transform duration-300 ${isDetailsExpanded ? 'rotate-180' : ''}`}>↓</span>
         </button>
         
@@ -413,7 +413,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                          <div className="flex justify-between items-baseline">
                              <span className="text-white/90 font-medium">{item.name}</span>
                              <div className="flex items-baseline gap-2">
-                                 {item.price_estimate && <span className="text-white/40 text-xs">${item.price_estimate}</span>}
+                                 {item.price_estimate && <span className="text-white/40 text-xs">₪{item.price_estimate}</span>}
                                  <a
                                      href={item.link || buildShoppingUrl(item)}
                                      target="_blank"
@@ -421,7 +421,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                                      onClick={(e) => e.stopPropagation()}
                                      className="text-gold-400/70 hover:text-gold-400 text-[10px] uppercase tracking-widest font-bold transition-colors"
                                  >
-                                     Shop →
+                                     קנו →
                                  </a>
                              </div>
                          </div>
@@ -473,14 +473,14 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                 disabled={isCritiqueLoading}
                 className="text-[10px] uppercase tracking-widest text-white/30 hover:text-gold-400 transition-colors"
              >
-                {isCritiqueLoading ? 'Consulting...' : 'View Curatorial Critique'}
+                {isCritiqueLoading ? 'מנתחים...' : 'ביקורת אופנה'}
              </button>
         </div>
         
          {/* Critique Popover - Inline for simplicity in this editorial layout */}
           {critique && (
             <div className="mt-2 text-xs font-serif text-white/60 bg-white/5 p-3 rounded border border-white/5 animate-fade-in">
-               <span className="block text-gold-500/80 uppercase text-[9px] tracking-widest mb-1">Critique</span>
+               <span className="block text-gold-500/80 uppercase text-[9px] tracking-widest mb-1">ביקורת</span>
                {isPremium ? critique.text : (
                    <>
                      {(critique.text || '').slice(0, critique.blur_index ?? 0)}

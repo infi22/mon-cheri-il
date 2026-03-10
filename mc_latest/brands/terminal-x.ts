@@ -52,7 +52,7 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
   { name: 'Birkenstock', nameHe: 'בירקנשטוק', slug: 'birkenstock', categories: ['shoes'], priceRange: 'mid', gender: ['men', 'women', 'kids'], styleDNA: 'German comfort sandals, cork footbed icon' },
   { name: 'Blundstone', nameHe: 'בלנסטון', slug: 'blundstone', categories: ['shoes'], priceRange: 'mid', gender: ['men', 'women', 'kids'], styleDNA: 'Australian Chelsea boots, rugged and timeless' },
   { name: 'Brooks', nameHe: 'ברוקס', slug: 'brooks', categories: ['shoes', 'sportswear'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'serious running shoes for performance' },
-  { name: 'Burberry', nameHe: 'ברברי', slug: 'burberry', categories: ['accessory', 'tops'], priceRange: 'luxury', gender: ['men', 'women'], styleDNA: 'British luxury heritage, iconic check pattern' },
+  // Burberry REMOVED — luxury house, not for everyday TX clone
 
   // ── C ──
   { name: 'Calvin Klein', nameHe: 'קלווין קליין', slug: 'calvin-klein', categories: ['tops', 'bottoms', 'dresses', 'accessory'], priceRange: 'premium', gender: ['men', 'women'], styleDNA: 'minimalist American luxury, clean lines' },
@@ -68,16 +68,16 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
   { name: 'Desigual', nameHe: 'דסיגואל', slug: 'desigual', categories: ['tops', 'dresses', 'accessory'], priceRange: 'mid', gender: ['women', 'men'], styleDNA: 'Spanish maximalist prints and patchwork' },
   { name: 'Diadora', nameHe: 'דיאדורה', slug: 'diadora', categories: ['shoes', 'sportswear'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'Italian retro sport sneakers' },
   { name: 'Dickies', nameHe: 'דיקיז', slug: 'dickies', categories: ['tops', 'bottoms'], priceRange: 'budget', gender: ['men', 'women'], styleDNA: 'American workwear classics, wide-leg pants' },
-  { name: 'Dior', nameHe: 'דיור', slug: 'dior', categories: ['accessory'], priceRange: 'luxury', gender: ['women', 'men'], styleDNA: 'French haute couture house, timeless elegance' },
+  // Dior REMOVED — luxury house
   { name: 'DKNY', nameHe: 'דיקייאנוואי', slug: 'dkny', categories: ['tops', 'bottoms', 'dresses'], priceRange: 'premium', gender: ['women', 'men'], styleDNA: 'New York urban sophistication' },
-  { name: 'Dolce & Gabbana', nameHe: 'דולצ׳ה וגבאנה', slug: 'dolce-gabbana', categories: ['accessory'], priceRange: 'luxury', gender: ['men', 'women'], styleDNA: 'Italian opulence, Sicilian glamour' },
+  // Dolce & Gabbana REMOVED — Italian luxury house
   { name: 'Dr. Martens', nameHe: 'ד״ר מרטינס', slug: 'dr-martens', categories: ['shoes'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'British punk heritage boots, 1460 icon' },
 
   // ── E ──
   { name: 'Eastpak', nameHe: 'איסטפק', slug: 'eastpak', categories: ['accessory'], priceRange: 'budget', gender: ['men', 'women', 'kids'], styleDNA: 'iconic backpacks and bags' },
 
   // ── F ──
-  { name: 'Fendi', nameHe: 'פנדי', slug: 'fendi', categories: ['accessory'], priceRange: 'luxury', gender: ['women', 'men'], styleDNA: 'Italian luxury house, FF logo, fur heritage' },
+  // Fendi REMOVED — Italian luxury house
   { name: 'Fila', nameHe: 'פילה', slug: 'fila', categories: ['shoes', 'sportswear', 'tops'], priceRange: 'budget', gender: ['men', 'women', 'kids'], styleDNA: 'retro Italian sport brand revival' },
   { name: 'Fossil', nameHe: 'פוסיל', slug: 'fossil', categories: ['accessory'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'vintage-inspired watches and leather goods' },
   { name: 'FOX', nameHe: 'פוקס', slug: 'fox', categories: ['tops', 'bottoms', 'dresses', 'kids'], priceRange: 'budget', gender: ['men', 'women', 'kids'], styleDNA: 'Israeli everyday fashion staple, great basics' },
@@ -117,7 +117,7 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
 
   // ── M ──
   { name: 'Mango', nameHe: 'מנגו', slug: 'mango', categories: ['tops', 'bottoms', 'dresses', 'accessory'], priceRange: 'mid', gender: ['women', 'men', 'kids'], styleDNA: 'Mediterranean chic, polished casual' },
-  { name: 'Michael Kors', nameHe: 'מייקל קורס', slug: 'michael-kors', categories: ['accessory', 'dresses'], priceRange: 'premium', gender: ['women'], styleDNA: 'jet-set American luxury accessories' },
+  // Michael Kors REMOVED — luxury accessories house
   { name: 'Minene', nameHe: 'מיננה', slug: 'minene', categories: ['kids'], priceRange: 'budget', gender: ['kids'], styleDNA: 'baby and toddler essentials' },
 
   // ── N ──
@@ -137,14 +137,14 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
   // ── P ──
   { name: 'Palladium', nameHe: 'פלדיום', slug: 'palladium', categories: ['shoes'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'French military heritage boots' },
   { name: 'Pepe Jeans', nameHe: 'פפה ג׳ינס', slug: 'pepe-jeans', categories: ['bottoms', 'tops'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'British denim and casual fashion' },
-  { name: 'Prada', nameHe: 'פראדה', slug: 'prada', categories: ['accessory'], priceRange: 'luxury', gender: ['women', 'men'], styleDNA: 'Italian intellectual luxury, minimal chic' },
+  // Prada REMOVED — Italian luxury house
   { name: 'Puma', nameHe: 'פומה', slug: 'puma', categories: ['shoes', 'sportswear'], priceRange: 'budget', gender: ['men', 'women', 'kids'], styleDNA: 'sporty casual with bold graphics' },
 
   // ── Q ──
   { name: 'Quiksilver', nameHe: 'קוויקסילבר', slug: 'quiksilver', categories: ['tops', 'bottoms', 'swimwear'], priceRange: 'mid', gender: ['men', 'kids'], styleDNA: 'surf and skate culture' },
 
   // ── R ──
-  { name: 'Ralph Lauren', nameHe: 'ראלף לורן', slug: 'ralph-lauren', categories: ['tops', 'bottoms', 'accessory'], priceRange: 'luxury', gender: ['men', 'women', 'kids'], styleDNA: 'preppy American luxury, equestrian heritage' },
+  // Ralph Lauren REMOVED — luxury house
 
   // ── S ──
   { name: 'Saucony', nameHe: 'סאוקוני', slug: 'saucony', categories: ['shoes'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'heritage running sneakers, Jazz icon' },
@@ -157,7 +157,7 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
   { name: 'The North Face', nameHe: 'דה נורת׳ פייס', slug: 'the-north-face', categories: ['tops', 'accessory', 'sportswear'], priceRange: 'premium', gender: ['men', 'women', 'kids'], styleDNA: 'outdoor performance turned street flex' },
   { name: 'Timberland', nameHe: 'טימברלנד', slug: 'timberland', categories: ['shoes', 'tops'], priceRange: 'mid', gender: ['men', 'women', 'kids'], styleDNA: 'iconic yellow boot, rugged outdoor style' },
   { name: 'Tommy Hilfiger', nameHe: 'טומי הילפיגר', slug: 'tommy-hilfiger', categories: ['tops', 'bottoms', 'dresses', 'accessory'], priceRange: 'premium', gender: ['men', 'women', 'kids'], styleDNA: 'preppy Americana, red-white-blue heritage' },
-  { name: 'Tory Burch', nameHe: 'טורי ברץ׳', slug: 'tory-burch', categories: ['shoes', 'accessory'], priceRange: 'luxury', gender: ['women'], styleDNA: 'American bohemian luxury, Reva ballet flat' },
+  // Tory Burch REMOVED — luxury house
 
   // ── U ──
   { name: 'UGG', nameHe: 'אג', slug: 'ugg', categories: ['shoes'], priceRange: 'mid', gender: ['women', 'men', 'kids'], styleDNA: 'Australian sheepskin boots, cozy comfort' },
@@ -165,11 +165,11 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
   { name: 'Uniqlo', nameHe: 'יוניקלו', slug: 'uniqlo', categories: ['tops', 'bottoms'], priceRange: 'budget', gender: ['men', 'women', 'kids'], styleDNA: 'Japanese minimalist everyday essentials' },
 
   // ── V ──
-  { name: 'Valentino', nameHe: 'ולנטינו', slug: 'valentino', categories: ['accessory'], priceRange: 'luxury', gender: ['women', 'men'], styleDNA: 'Italian haute couture, Rockstud icon' },
+  // Valentino REMOVED — Italian luxury house
   { name: 'Vans', nameHe: 'ואנס', slug: 'vans', categories: ['shoes', 'tops'], priceRange: 'budget', gender: ['men', 'women', 'kids'], styleDNA: 'skate culture iconic, Off The Wall' },
   { name: 'Veja', nameHe: 'ווג׳ה', slug: 'veja', categories: ['shoes'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'French sustainable eco-friendly sneakers' },
   { name: 'Vero Moda', nameHe: 'ורו מודה', slug: 'vero-moda', categories: ['tops', 'bottoms', 'dresses'], priceRange: 'budget', gender: ['women'], styleDNA: 'Danish fast fashion for young women' },
-  { name: 'Versace', nameHe: 'ורסאצ׳ה', slug: 'versace', categories: ['accessory'], priceRange: 'luxury', gender: ['men', 'women'], styleDNA: 'Italian bold glamour, Medusa head, baroque' },
+  // Versace REMOVED — Italian luxury house
   { name: 'Volcom', nameHe: 'וולקום', slug: 'volcom', categories: ['tops', 'bottoms', 'swimwear'], priceRange: 'mid', gender: ['men', 'women'], styleDNA: 'surf, skate and snow youth culture' },
 
   // ── W ──
@@ -177,7 +177,7 @@ export const TERMINAL_X_BRANDS: TerminalXBrand[] = [
 
   // ── Y ──
   { name: 'Yanga', nameHe: 'יאנגה', slug: 'yanga', categories: ['tops', 'bottoms', 'kids'], priceRange: 'budget', gender: ['kids'], styleDNA: 'Fox Group kids brand' },
-  { name: 'Yves Saint Laurent', nameHe: 'איב סן לורן', slug: 'yves-saint-laurent', categories: ['accessory'], priceRange: 'luxury', gender: ['women', 'men'], styleDNA: 'French revolutionary luxury, Le Smoking tuxedo' },
+  // YSL REMOVED — French luxury house
 
   // ── Z ──
   { name: 'Zadig & Voltaire', nameHe: 'זאדיג אנד וולטר', slug: 'zadig-and-voltaire', categories: ['tops', 'bottoms', 'dresses', 'accessory'], priceRange: 'premium', gender: ['women', 'men'], styleDNA: 'Parisian rock-chic with cashmere and skulls' },

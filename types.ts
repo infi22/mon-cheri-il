@@ -9,7 +9,7 @@ export interface OutfitItem {
   link?: string; // Shopping link for this item
 }
 
-export type SeasonId = 'halloween' | 'winter' | 'valentine' | 'spring' | 'summer' | 'nye' | 'wedding' | 'bachelor' | 'cincodemayo' | 'july4th' | 'prom' | 'birthday' | 'graduation' | 'babyshower' | 'festival' | 'dracula' | 'regency' | 'victorian' | 'artdeco' | 'hollywood' | 'newlook' | 'mod60s' | 'disco70s' | 'powersuit80s' | 'grunge90s' | 'y2k' | 'minimalist2010s' | 'futurism2020s';
+export type SeasonId = 'halloween' | 'winter' | 'valentine' | 'spring' | 'summer' | 'nye' | 'wedding' | 'bachelor' | 'prom' | 'birthday' | 'graduation' | 'babyshower' | 'festival' | 'purim' | 'yomhaatzmaut' | 'roshhashana' | 'sukkot' | 'shabbat' | 'batmitzvah' | 'dracula' | 'regency' | 'victorian' | 'artdeco' | 'hollywood' | 'newlook' | 'mod60s' | 'disco70s' | 'powersuit80s' | 'grunge90s' | 'y2k' | 'minimalist2010s' | 'futurism2020s';
 
 export interface Outfit {
   name: string;

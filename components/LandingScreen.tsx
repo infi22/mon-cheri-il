@@ -59,24 +59,24 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ onStart, onDemo, onUpload
           
           {/* Main Title */}
           <h1 className="font-serif text-5xl md:text-6xl tracking-tight bg-gradient-to-b from-white via-white to-white/70 bg-clip-text text-transparent mb-2">
-            MonChéri
+            מון שרי
           </h1>
           
           {/* Sub Label */}
           <p className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-indigo-100/60 font-medium">
-            Elite AI Fashion
+            סטיילינג אופנה חכם
           </p>
         </div>
 
         {/* 3) Headline */}
         <h2 className="text-3xl md:text-5xl font-medium text-center leading-tight mb-4 max-w-3xl filter drop-shadow-lg">
-          Turn Your Photo<br />
-          <span className="text-white/90">Into a Runway Look.</span>
+          הפכו את התמונה<br />
+          <span className="text-white/90">ללוק מהמסלול.</span>
         </h2>
 
         {/* 4) Subheadline */}
         <p className="text-lg text-white/70 mb-10 text-center font-light max-w-xl drop-shadow-md">
-          Upload a photo. Instantly experience your transformation.
+          העלו תמונה. חוו את השינוי מיידית.
         </p>
 
         {/* TRANSFORMATION BLOCK (LOCKED DESIGN) */}
@@ -88,7 +88,7 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ onStart, onDemo, onUpload
             {/* Left Panel: BEFORE */}
             <div className="relative w-full md:w-1/2 h-1/2 md:h-full overflow-hidden">
               <div className="absolute top-4 left-4 z-10 px-3 py-1 bg-black/60 backdrop-blur-md rounded-full border border-white/10">
-                <span className="text-[10px] uppercase tracking-widest text-white/80 font-bold">Before</span>
+                <span className="text-[10px] uppercase tracking-widest text-white/80 font-bold">לפני</span>
               </div>
               <img 
                 src="/hero-before.png" 
@@ -115,7 +115,7 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ onStart, onDemo, onUpload
             {/* Right Panel: AFTER */}
             <div className="relative w-full md:w-1/2 h-1/2 md:h-full overflow-hidden">
               <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-500/20 backdrop-blur-md rounded-full border border-amber-500/30 shadow-[0_0_10px_rgba(245,158,11,0.2)]">
-                <span className="text-[10px] uppercase tracking-widest text-amber-200 font-bold">After</span>
+                <span className="text-[10px] uppercase tracking-widest text-amber-200 font-bold">אחרי</span>
               </div>
               <img 
                  src="/hero-after.png" 
@@ -137,7 +137,7 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ onStart, onDemo, onUpload
             onClick={handleStartClick}
             className="w-full py-4 bg-white text-black rounded-full font-medium text-lg tracking-wide shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.5)] hover:-translate-y-0.5 transition-all duration-300 relative overflow-hidden group"
           >
-            <span className="relative z-10">Start Your Transformation</span>
+            <span className="relative z-10">בואו נתחיל</span>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out" />
           </button>
 
@@ -146,14 +146,14 @@ const LandingScreen: React.FC<LandingScreenProps> = ({ onStart, onDemo, onUpload
             onClick={onDemo}
             className="w-full py-3 bg-transparent border border-white/20 text-white/70 hover:text-white hover:border-white/40 rounded-full font-light text-sm tracking-widest uppercase transition-all duration-300"
           >
-            View Demo Looks
+            צפו בלוקים לדוגמה
           </button>
 
           {/* Trust Strip */}
           <div className="flex items-center justify-center gap-4 mt-2 text-[10px] md:text-xs text-white/40 font-medium tracking-wide">
-            <span className="flex items-center gap-1"><CheckIcon /> Instant results</span>
-            <span className="flex items-center gap-1"><CheckIcon /> Free preview</span>
-            <span className="flex items-center gap-1"><CheckIcon /> No signup required</span>
+            <span className="flex items-center gap-1"><CheckIcon /> תוצאות מיידיות</span>
+            <span className="flex items-center gap-1"><CheckIcon /> תצוגה חינם</span>
+            <span className="flex items-center gap-1"><CheckIcon /> ללא הרשמה</span>
           </div>
           
         </div>

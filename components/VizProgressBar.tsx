@@ -6,16 +6,16 @@ interface VizProgressBarProps {
 }
 
 const patienceMessages = [
-  "Stitching your look together...",
-  "The atelier is working overtime...",
-  "Couture takes patience, darling...",
-  "Tailoring each detail to perfection...",
-  "Worth the wait — trust the process...",
-  "Your stylist is in the fitting room...",
-  "Final touches from the runway...",
-  "Pressing the silk, one moment...",
-  "The designer is having a moment...",
-  "Almost runway-ready...",
+  "תופרים את הלוק שלכם...",
+  "האטלייה עובד שעות נוספות...",
+  "קוטור דורש סבלנות, יקירי...",
+  "תופרים כל פרט לשלמות...",
+  "שווה לחכות — סמכו על התהליך...",
+  "הסטייליסטית בחדר המדידה...",
+  "נגיעות אחרונות מהמסלול...",
+  "מגהצים את המשי, רגע...",
+  "למעצב יש רגע...",
+  "כמעט מוכנים למסלול...",
 ];
 
 const VizProgressBar: React.FC<VizProgressBarProps> = ({ total, done }) => {
@@ -75,7 +75,7 @@ const VizProgressBar: React.FC<VizProgressBarProps> = ({ total, done }) => {
           
           <div className="flex items-center justify-between mt-1.5">
              <span className="text-[9px] uppercase tracking-wider text-white/40 font-medium">
-               {done < total ? 'Processing' : 'Finalizing'}
+               {done < total ? 'מעבדים' : 'מסיימים'}
              </span>
              <span className="text-[9px] font-mono text-gold-500/80">
                {elapsed >= 60 ? `${Math.floor(elapsed / 60)}:${(elapsed % 60).toString().padStart(2, '0')}` : `${elapsed}s`}

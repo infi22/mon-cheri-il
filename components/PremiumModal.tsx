@@ -63,32 +63,32 @@ const PremiumModal: React.FC<PremiumModalProps> = ({ runsUsed, onClose, onUnlock
           </div>
 
           {/* Brand */}
-          <p className="text-xs uppercase tracking-[0.4em] text-blue-300 mb-2 font-bold opacity-80">MonChéri Elite</p>
+          <p className="text-xs uppercase tracking-[0.4em] text-blue-300 mb-2 font-bold opacity-80">מון שרי אליט</p>
 
           {/* Title */}
           <h2 className="text-3xl font-display font-bold text-white mb-3 tracking-tight">
-            Unlimited Style
+            סטייל ללא גבולות
           </h2>
 
           {/* Subtitle */}
           <p className="text-white/70 mb-8 leading-relaxed text-sm">
             {runsUsed >= 3 ? (
-              <>You've used all <strong className="text-blue-300">{runsUsed}</strong> free style sessions.</>
+              <>השתמשתם בכל <strong className="text-blue-300">{runsUsed}</strong> ההפעלות החינמיות.</>
             ) : (
-              <>You've used <strong className="text-blue-300">{runsUsed}</strong> of <strong className="text-blue-300">3</strong> free style sessions.</>
+              <>השתמשתם ב-<strong className="text-blue-300">{runsUsed}</strong> מתוך <strong className="text-blue-300">3</strong> הפעלות חינמיות.</>
             )}
-            {' '}Upgrade for unlimited generations, seasonal drops, and AI visualizations.
+            {' '}שדרגו ליצירת לוקים ללא הגבלה, קולקציות עונתיות, והדמיות AI.
           </p>
 
           {/* Features Grid */}
           <div className="grid grid-cols-2 gap-3 mb-8 text-left">
             {[
-              { icon: '♾️', text: 'Infinite Generations' },
-              { icon: '✨', text: 'AI Visualization' },
-              { icon: '🎃', text: 'Seasonal Collections' },
-              { icon: '💎', text: 'Wedding Couture' },
-              { icon: '🎨', text: 'Style Variations' },
-              { icon: '🚀', text: 'Priority Access' }
+              { icon: '♾️', text: 'יצירה ללא הגבלה' },
+              { icon: '✨', text: 'הדמיית AI' },
+              { icon: '🎃', text: 'קולקציות עונתיות' },
+              { icon: '💎', text: 'קוטור חתונה' },
+              { icon: '🎨', text: 'וריאציות סטייל' },
+              { icon: '🚀', text: 'גישה מועדפת' }
             ].map((feature, idx) => (
                 <div key={idx} className="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
                     <span className="text-lg filter drop-shadow-[0_0_4px_rgba(255,255,255,0.3)]">{feature.icon}</span>
@@ -103,7 +103,7 @@ const PremiumModal: React.FC<PremiumModalProps> = ({ runsUsed, onClose, onUnlock
             disabled={isProcessing}
             className="w-full py-4 px-6 btn-flash rounded-xl text-white font-bold text-lg shadow-lg hover:shadow-[0_0_30px_rgba(79,172,254,0.4)] transition-all duration-300 hover:-translate-y-1"
           >
-            {isProcessing ? 'Redirecting...' : 'Unlock Premium — $4.99/mo'}
+            {isProcessing ? 'מעבירים...' : 'שדרגו לפרימיום — ₪19.90/חודש'}
           </button>
 
           {/* Dev Mode Unlock Button */}
@@ -112,18 +112,18 @@ const PremiumModal: React.FC<PremiumModalProps> = ({ runsUsed, onClose, onUnlock
               onClick={handleDevUnlock}
               className="w-full mt-3 py-3 px-6 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 font-bold rounded-xl transition-all duration-300 text-sm hover:shadow-[0_0_20px_rgba(16,185,129,0.2)]"
             >
-              🔓 Dev Mode: Instant Unlock
+              🔓 מצב פיתוח: שדרוג מיידי
             </button>
           )}
 
           {/* Secondary actions */}
           <div className="mt-6 flex justify-center gap-6 text-xs text-white/40 font-medium">
             <button className="hover:text-white transition-colors">
-              Restore Purchase
+              שחזור רכישה
             </button>
             <span className="opacity-20">|</span>
             <button onClick={onClose} className="hover:text-white transition-colors">
-              Maybe Later
+              אולי אחר כך
             </button>
           </div>
         </div>

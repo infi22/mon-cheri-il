@@ -16,8 +16,14 @@
   --text-secondary: rgba(255, 255, 255, 0.7);
 }
 
+/* RTL Support for Hebrew */
+[dir="rtl"] {
+  text-align: right;
+}
+[dir="rtl"] .shopping-arrow { transform: scaleX(-1); }
+
 body {
-  font-family: "Inter", sans-serif;
+  font-family: "Heebo", "Inter", sans-serif;
   background-color: var(--void-bg);
   color: var(--text-primary);
   overflow-x: hidden;

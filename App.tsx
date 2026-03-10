@@ -220,7 +220,7 @@ const App: React.FC = () => {
 
   const handleSubmit = async () => {
     if (!imageBase64 || !imageFile) {
-      setError('Please upload a photo.');
+      setError('נא להעלות תמונה.');
       return;
     }
 
@@ -392,7 +392,7 @@ IMPORTANT: You MUST change their clothes to this new outfit. Keep the same ${gen
     }
 
     if (!imageBase64 || !imageFile || !suggestionsData) {
-      setError('Please generate initial styles before exploring seasonal looks.');
+      setError('נא ליצור סטיילים ראשוניים לפני גלישה בלוקים עונתיים.');
       return;
     }
     // const ageNum = 30; // Deprecated
@@ -481,7 +481,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
       return;
     }
     if (!imageBase64 || !imageFile || !suggestionsData) {
-      setError('Please generate initial styles first before exploring trend-based looks.');
+      setError('נא ליצור סטיילים ראשוניים קודם.');
       return;
     }
 
@@ -511,7 +511,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
       return;
     }
     if (!imageBase64 || !imageFile || !suggestionsData) {
-      setError('Please generate initial styles first.');
+      setError('נא ליצור סטיילים ראשוניים קודם.');
       return;
     }
 
@@ -584,7 +584,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
   
   const handleGetVariations = async () => {
       if (!selectedOutfit || !imageBase64 || !imageFile || !suggestionsData) {
-        setError('Could not generate variations due to missing data.');
+        setError('לא ניתן ליצור וריאציות עקב חוסר נתונים.');
         return;
       }
       
@@ -642,7 +642,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
 
         visualizeSequentially();
       } catch (err: any) {
-        setVariationError(err.message || 'Failed to generate variations. Tap to retry.');
+        setVariationError(err.message || 'יצירת וריאציות נכשלה. לחצו לניסיון נוסף.');
         setVariationLoading(false);
       }
   };
@@ -726,7 +726,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
           reader.readAsDataURL(blob);
       } catch (err) {
           console.error("Demo load failed", err);
-          setError("Could not load demo. Please upload a photo.");
+          setError("לא ניתן לטעון דמו. נא להעלות תמונה.");
           setLoading(false);
       }
   };
@@ -873,16 +873,16 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                   <div className="w-full mt-16 mb-8 animate-fade-in-up">
                     {/* Section header */}
                     <div className="text-center mb-10">
-                      <p className="text-[10px] uppercase tracking-[0.4em] text-gold-500/60 font-medium mb-3">Your AI Stylist Will Generate</p>
-                      <h3 className="text-2xl sm:text-3xl font-serif text-white/90 tracking-tight">Three Curated Looks</h3>
+                      <p className="text-[10px] uppercase tracking-[0.4em] text-gold-500/60 font-medium mb-3">הסטייליסט ה-AI שלכם ייצור</p>
+                      <h3 className="text-2xl sm:text-3xl font-serif text-white/90 tracking-tight">שלושה לוקים מותאמים</h3>
                     </div>
 
                     {/* 3 Category Cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto px-4">
                       {[
-                        { icon: '💎', title: 'Luxury Edition', desc: 'Editorial haute couture — silk, cashmere, and architectural tailoring', delay: '0ms' },
-                        { icon: '🏛️', title: 'Contemporary Classic', desc: 'Quiet luxury investment pieces — the palette of old money', delay: '100ms' },
-                        { icon: '🔥', title: 'Trend Accent', desc: 'Bold runway trends — conversation pieces you\'ll be known for', delay: '200ms' },
+                        { icon: '💎', title: 'מהדורת יוקרה', desc: 'קוטור אדיטוריאלי — משי, קשמיר, וחיתוך ארכיטקטוני', delay: '0ms' },
+                        { icon: '🏛️', title: 'קלאסי עכשווי', desc: 'יוקרה שקטה — הפלטה של כסף ישן', delay: '100ms' },
+                        { icon: '🔥', title: 'מגמה', desc: 'טרנדים נועזים מהמסלול — פריטים שידברו עליהם', delay: '200ms' },
                       ].map((cat) => (
                         <div
                           key={cat.title}
@@ -900,7 +900,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
 
                     {/* Scroll indicator */}
                     <div className="flex flex-col items-center mt-10 animate-bounce-slow">
-                      <p className="text-[9px] uppercase tracking-[0.3em] text-white/20 mb-2">Tap Discover Above</p>
+                      <p className="text-[9px] uppercase tracking-[0.3em] text-white/20 mb-2">לחצו גלו למעלה</p>
                       <svg className="w-4 h-4 text-white/15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                       </svg>
@@ -912,7 +912,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
             
             {error && !loading && (
                 <div className="mt-6 max-w-lg mx-auto bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-300 px-4 py-3 rounded-lg text-center" role="alert">
-                <strong className="font-bold">Oops!</strong>
+                <strong className="font-bold">אופס!</strong>
                 <span className="block sm:inline ml-2">{error}</span>
                 </div>
             )}
@@ -923,7 +923,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
             {suggestionsData && !selectedOutfit && displayedOutfits.length > 0 && (
                 <div className="mt-12 w-full">
                 <h2 className="text-4xl font-bold font-serif text-center mb-8 text-gray-800 dark:text-gray-100">
-                    Phase 1: Select Your Aesthetic
+                    שלב 1: בחרו את האסתטיקה
                 </h2>
 
                 {!isPremiumUser() ? (
@@ -961,7 +961,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                         >
                           <span className="text-lg opacity-50">👗</span>
                           <span className="text-xs text-white/40 group-hover:text-amber-400/70 transition-colors">
-                            +{displayedOutfits.length - 2} more {displayedOutfits.length - 2 === 1 ? 'look' : 'looks'} with Elite
+                            עוד {displayedOutfits.length - 2} לוקים עם אליט
                           </span>
                           <span className="text-amber-400/50 text-xs">→</span>
                         </button>
@@ -1042,7 +1042,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                         }}
                         className="mx-auto mt-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-purple-300 bg-purple-500/10 border border-purple-500/20 hover:bg-purple-500/20 transition-all"
                     >
-                        <span className="animate-pulse">&#9679;</span> Hidden trend unlocked — swipe to reveal
+                        <span className="animate-pulse">&#9679;</span> טרנד נסתר נפתח — גללו לגילוי
                     </button>
                 )}
                   </>
@@ -1058,8 +1058,8 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                         <div className="relative flex items-center gap-3">
                             <span className="text-2xl">✦</span>
                             <div className="text-left">
-                                <h3 className="text-lg font-serif font-bold text-gold-500">Seasonal Collections</h3>
-                                <p className="text-sm text-gray-400">Valentine's • Spring • Summer...</p>
+                                <h3 className="text-lg font-serif font-bold text-gold-500">קולקציות עונתיות</h3>
+                                <p className="text-sm text-gray-400">ולנטיינז • אביב • קיץ...</p>
                             </div>
                         </div>
                     </button>
@@ -1072,8 +1072,8 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                         <div className="relative flex items-center gap-3">
                             <span className="text-2xl">🩸</span>
                             <div className="text-left">
-                                <h3 className="text-lg font-serif font-bold text-red-100">Cinema Couture</h3>
-                                <p className="text-sm text-red-400 uppercase tracking-widest text-[10px]">Masterclass: Vampire 1992</p>
+                                <h3 className="text-lg font-serif font-bold text-red-100">קוטור קולנועי</h3>
+                                <p className="text-sm text-red-400 uppercase tracking-widest text-[10px]">מאסטרקלאס: ערפד 1992</p>
                             </div>
                         </div>
                     </button>
@@ -1082,7 +1082,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                 {/* Fashion Through The Ages — Cinema Couture Eras */}
                 <div className="mt-8 max-w-2xl mx-auto animate-fade-in">
                     <div className="text-center mb-4">
-                        <p className="text-xs uppercase tracking-[0.3em] text-gold-500 font-medium">Fashion Through The Ages</p>
+                        <p className="text-xs uppercase tracking-[0.3em] text-gold-500 font-medium">אופנה לאורך הדורות</p>
                         <h3 className="text-lg font-serif font-bold text-gray-200 mt-1">1800 — 2028</h3>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
@@ -1128,9 +1128,9 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                     Trend data sourced from: {(suggestionsData.suggestions.trend_sources || []).join(', ')}.
                     </p>
                     <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-                        <h4 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Curated From Top Fashion Houses</h4>
+                        <h4 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">נאצר מתוך מותגי טרמינל X</h4>
                         <div className="flex flex-wrap justify-center gap-2">
-                            {['Aurélie', 'Rosso V', 'Tessuto', 'Jacques Soleil', 'Estructura', 'Blanc Noir', 'Atelier Select', 'Luxe Edit'].map((store) => (
+                            {['Nike', 'Adidas', 'Levi\'s', 'Tommy Hilfiger', 'Calvin Klein', 'Mango', 'FOX', 'Lacoste'].map((store) => (
                                 <span key={store} className="px-3 py-1 text-xs rounded-full bg-gold-500/10 text-gold-600 dark:text-gold-400 border border-gold-500/20">
                                     {store}
                                 </span>
@@ -1144,7 +1144,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
             {/* PHASE 2: Refinement */}
             {suggestionsData && selectedOutfit && (
                 <div className="mt-12">
-                    <h2 className="text-4xl font-bold font-serif text-center mb-8 text-gray-800 dark:text-gray-100">Phase 2: Refine Your Look</h2>
+                    <h2 className="text-4xl font-bold font-serif text-center mb-8 text-gray-800 dark:text-gray-100">שלב 2: שפרו את הלוק</h2>
                     <div className="max-w-md mx-auto">
                         <OutfitCard
                             key={selectedOutfit.name}
@@ -1177,7 +1177,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                             onClick={handleResetToVibes}
                             className="w-full flex justify-center items-center py-3 px-4 border border-gray-300 dark:border-gray-600 rounded-full shadow-sm text-lg font-bold text-gray-700 dark:text-gray-200 bg-white/50 dark:bg-gray-700/50 backdrop-blur-sm hover:bg-gray-200 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gold-500 transition-colors duration-200"
                         >
-                            Back to Aesthetics
+                            חזרה לאסתטיקות
                         </button>
                     </div>
                     
@@ -1185,7 +1185,7 @@ RULES: Change their clothes to this new outfit. Keep the same person (face, hair
                     
                     {finalVariations && (
                         <div className="mt-12">
-                            <h3 className="text-3xl font-bold font-serif text-center mb-8 text-gray-800 dark:text-gray-100">Curated Alternatives...</h3>
+                            <h3 className="text-3xl font-bold font-serif text-center mb-8 text-gray-800 dark:text-gray-100">חלופות מותאמות...</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
                                 {finalVariations.map((outfit, index) => (
                                     <div key={outfit.name} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>

@@ -17,7 +17,7 @@ const ComicReliefToast: React.FC<ComicReliefToastProps> = ({ message, onClose })
         <div className="text-2xl">🚨</div>
         <div className="flex-1">
           <h4 className="font-bold text-red-600 dark:text-red-400 uppercase tracking-wider text-xs mb-1">
-            Expression Alert: Level 10
+            התראת הבעה: רמה 10
           </h4>
           <p className="text-gray-800 dark:text-gray-200 text-sm font-medium italic">
             "{message}"

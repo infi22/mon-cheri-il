@@ -1,6 +1,7 @@
 import { GoogleGenAI, Type, Modality } from "@google/genai";
 import { OutfitResponse, GroundingChunk, Outfit, SavedLook, Theme, themes, SeasonId, StyleDNA, Critique } from './types.js';
 import { getTrendBrief, getCurrentSeason, getCurrentTrends } from './trendService.js';
+import { BRAND_ENFORCEMENT_PROMPT } from '../mc_latest/brands/terminal-x.js';
 
 export interface SuggestionsResult {
   suggestions: OutfitResponse;
@@ -284,6 +285,8 @@ export const getCinemaCouture = async (
         }
       ]
     }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
 
   const imagePart = {
@@ -379,6 +382,8 @@ export const generateStyleDNA = async (savedLooks: SavedLook[]): Promise<StyleDN
       "brand_affinities": ["string", "string", "string"],
       "last_updated": ${Date.now()}
     }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
 
   const response = await ai.models.generateContent({
@@ -546,6 +551,8 @@ export const getOutfitCritique = async (
       "historical_reference": "The New Look 1947",
       "color_theory": "Complementary contrast of teal and orange"
     }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
 
   const response = await ai.models.generateContent({
@@ -748,6 +755,8 @@ export const getOutfitSuggestions = async (
           "trend_sources": ["Lyst Index", "Google Shopping Trends", "Vogue Runway"],
           "safety_notes": "string"
         }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
   
   const response = await ai.models.generateContent({
@@ -835,6 +844,8 @@ export const getOutfitVariations = async (imageBase64: string, imageMimeType: st
             }
           ]
         }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
 
   const makeRequest = async () => {
@@ -955,6 +966,8 @@ export const getTrendOutfits = async (
         }
       ]
     }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
 
   const response = await ai.models.generateContent({
@@ -1151,6 +1164,8 @@ export const getSeasonalOutfits = async (season: string, imageBase64: string, im
             }
           ]
         }
+
+    ${BRAND_ENFORCEMENT_PROMPT}
   `;
 
   const response = await ai.models.generateContent({
@@ -1206,7 +1221,8 @@ export const getEvent = async (
     `- should_reward: ${event.should_reward ? "true" : "false"}\n\n` +
     "Return ONLY a single JSON object with the keys: " +
     "toast_text, banner_title, banner_subtitle, narrator_line, source_line, animation_hint. " +
-    "No markdown, no backticks, no extra text.";
+    "No markdown, no backticks, no extra text.\n\n" +
+    BRAND_ENFORCEMENT_PROMPT;
 
   const prompt = promptHeader + eventBlock;
 

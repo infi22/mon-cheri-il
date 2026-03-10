@@ -33,42 +33,45 @@ const SeasonalCollectionsPage: React.FC<SeasonalCollectionsPageProps> = ({
   onPremiumRequired,
 }) => {
   const seasons: CollectionItem[] = [
-    { id: 'valentine', name: "Valentine's Romance", subtitle: 'Love in every stitch', icon: '♥', gradient: 'from-rose-950/60 to-pink-950/40', border: 'border-rose-500/30', hoverBorder: 'hover:border-rose-400/60', iconColor: 'text-rose-400', textColor: 'text-rose-100' },
-    { id: 'spring', name: 'Spring Bloom', subtitle: 'Fresh awakening', icon: '✿', gradient: 'from-emerald-950/60 to-teal-950/40', border: 'border-emerald-500/30', hoverBorder: 'hover:border-emerald-400/60', iconColor: 'text-emerald-400', textColor: 'text-emerald-100' },
-    { id: 'summer', name: 'Summer Radiance', subtitle: 'Golden hour glow', icon: '☼', gradient: 'from-amber-950/60 to-orange-950/40', border: 'border-amber-500/30', hoverBorder: 'hover:border-amber-400/60', iconColor: 'text-amber-400', textColor: 'text-amber-100' },
-    { id: 'halloween', name: 'Halloween Couture', subtitle: 'Elegantly dark', icon: '◐', gradient: 'from-orange-950/60 to-purple-950/40', border: 'border-orange-500/30', hoverBorder: 'hover:border-orange-400/60', iconColor: 'text-orange-400', textColor: 'text-orange-100' },
-    { id: 'winter', name: 'Winter Éclat', subtitle: 'Frost-kissed luxury', icon: '❆', gradient: 'from-sky-950/60 to-blue-950/40', border: 'border-sky-500/30', hoverBorder: 'hover:border-sky-400/60', iconColor: 'text-sky-400', textColor: 'text-sky-100' },
-    { id: 'nye', name: 'NYE Glamour', subtitle: 'Champagne dreams', icon: '✦', gradient: 'from-gold-500/20 to-amber-900/40', border: 'border-gold-500/40', hoverBorder: 'hover:border-gold-500/70', iconColor: 'text-gold-500', textColor: 'text-gold-500' },
+    { id: 'valentine', name: 'רומנטיקה של ולנטיינז', subtitle: 'אהבה בכל תפר', icon: '♥', gradient: 'from-rose-950/60 to-pink-950/40', border: 'border-rose-500/30', hoverBorder: 'hover:border-rose-400/60', iconColor: 'text-rose-400', textColor: 'text-rose-100' },
+    { id: 'spring', name: 'פריחת אביב', subtitle: 'התעוררות רעננה', icon: '✿', gradient: 'from-emerald-950/60 to-teal-950/40', border: 'border-emerald-500/30', hoverBorder: 'hover:border-emerald-400/60', iconColor: 'text-emerald-400', textColor: 'text-emerald-100' },
+    { id: 'summer', name: 'זוהר קיצי', subtitle: 'זוהר שעת הזהב', icon: '☼', gradient: 'from-amber-950/60 to-orange-950/40', border: 'border-amber-500/30', hoverBorder: 'hover:border-amber-400/60', iconColor: 'text-amber-400', textColor: 'text-amber-100' },
+    { id: 'halloween', name: 'קוטור האלווין', subtitle: 'אלגנטיות חשוכה', icon: '◐', gradient: 'from-orange-950/60 to-purple-950/40', border: 'border-orange-500/30', hoverBorder: 'hover:border-orange-400/60', iconColor: 'text-orange-400', textColor: 'text-orange-100' },
+    { id: 'winter', name: 'זוהר חורפי', subtitle: 'יוקרה קפואה', icon: '❆', gradient: 'from-sky-950/60 to-blue-950/40', border: 'border-sky-500/30', hoverBorder: 'hover:border-sky-400/60', iconColor: 'text-sky-400', textColor: 'text-sky-100' },
+    { id: 'nye', name: 'גלאמור סילבסטר', subtitle: 'חלומות שמפניה', icon: '✦', gradient: 'from-gold-500/20 to-amber-900/40', border: 'border-gold-500/40', hoverBorder: 'hover:border-gold-500/70', iconColor: 'text-gold-500', textColor: 'text-gold-500' },
   ];
 
   const events: CollectionItem[] = [
-    { id: 'birthday', name: 'Birthday Icon', subtitle: 'Main character energy', icon: '🎂', gradient: 'from-fuchsia-950/60 to-pink-950/40', border: 'border-fuchsia-500/30', hoverBorder: 'hover:border-fuchsia-400/60', iconColor: 'text-fuchsia-400', textColor: 'text-fuchsia-100' },
-    { id: 'prom', name: 'Prom Royalty', subtitle: 'Your red carpet moment', icon: '👑', gradient: 'from-violet-950/60 to-indigo-950/40', border: 'border-violet-500/30', hoverBorder: 'hover:border-violet-400/60', iconColor: 'text-violet-400', textColor: 'text-violet-100' },
-    { id: 'graduation', name: 'Magna Cum Drip', subtitle: 'Dressed to succeed', icon: '🎓', gradient: 'from-blue-950/60 to-slate-950/40', border: 'border-blue-500/30', hoverBorder: 'hover:border-blue-400/60', iconColor: 'text-blue-400', textColor: 'text-blue-100' },
-    { id: 'festival', name: 'Festival Fever', subtitle: 'Coachella meets couture', icon: '🎪', gradient: 'from-yellow-950/60 to-red-950/40', border: 'border-yellow-500/30', hoverBorder: 'hover:border-yellow-400/60', iconColor: 'text-yellow-400', textColor: 'text-yellow-100' },
-    { id: 'cincodemayo', name: 'Cinco Fiesta', subtitle: 'Viva la moda', icon: '🪅', gradient: 'from-green-950/60 to-red-950/40', border: 'border-green-500/30', hoverBorder: 'hover:border-green-400/60', iconColor: 'text-green-400', textColor: 'text-green-100' },
-    { id: 'july4th', name: 'Stars & Stripes', subtitle: 'Patriotic luxe', icon: '🎆', gradient: 'from-blue-950/60 to-red-950/40', border: 'border-red-500/30', hoverBorder: 'hover:border-red-400/60', iconColor: 'text-red-400', textColor: 'text-red-100' },
-    { id: 'babyshower', name: 'Bloom & Bump', subtitle: 'Elegant celebration', icon: '🍼', gradient: 'from-sky-950/50 to-pink-950/40', border: 'border-sky-400/30', hoverBorder: 'hover:border-sky-300/60', iconColor: 'text-sky-300', textColor: 'text-sky-100' },
+    { id: 'birthday', name: 'יום הולדת', subtitle: 'אנרגיית דמות ראשית', icon: '🎂', gradient: 'from-fuchsia-950/60 to-pink-950/40', border: 'border-fuchsia-500/30', hoverBorder: 'hover:border-fuchsia-400/60', iconColor: 'text-fuchsia-400', textColor: 'text-fuchsia-100' },
+    { id: 'prom', name: 'נשף סיום', subtitle: 'הרגע שלך על השטיח האדום', icon: '👑', gradient: 'from-violet-950/60 to-indigo-950/40', border: 'border-violet-500/30', hoverBorder: 'hover:border-violet-400/60', iconColor: 'text-violet-400', textColor: 'text-violet-100' },
+    { id: 'graduation', name: 'טקס סיום', subtitle: 'הלבשה להצלחה', icon: '🎓', gradient: 'from-blue-950/60 to-slate-950/40', border: 'border-blue-500/30', hoverBorder: 'hover:border-blue-400/60', iconColor: 'text-blue-400', textColor: 'text-blue-100' },
+    { id: 'festival', name: 'פסטיבל', subtitle: 'קואצ׳לה פוגש קוטור', icon: '🎪', gradient: 'from-yellow-950/60 to-red-950/40', border: 'border-yellow-500/30', hoverBorder: 'hover:border-yellow-400/60', iconColor: 'text-yellow-400', textColor: 'text-yellow-100' },
+    { id: 'purim' as any, name: 'פורים', subtitle: 'תחפושות בסטייל', icon: '🎭', gradient: 'from-fuchsia-950/60 to-purple-950/40', border: 'border-fuchsia-500/30', hoverBorder: 'hover:border-fuchsia-400/60', iconColor: 'text-fuchsia-400', textColor: 'text-fuchsia-100' },
+    { id: 'yomhaatzmaut' as any, name: 'יום העצמאות', subtitle: 'כחול-לבן בסטייל', icon: '🇮🇱', gradient: 'from-blue-950/60 to-white/10', border: 'border-blue-500/30', hoverBorder: 'hover:border-blue-400/60', iconColor: 'text-blue-400', textColor: 'text-blue-100' },
+    { id: 'roshhashana' as any, name: 'ראש השנה', subtitle: 'שנה חדשה, סטייל חדש', icon: '🍎', gradient: 'from-amber-950/60 to-yellow-950/40', border: 'border-amber-500/30', hoverBorder: 'hover:border-amber-400/60', iconColor: 'text-amber-400', textColor: 'text-amber-100' },
+    { id: 'babyshower', name: 'בייבי שאוור', subtitle: 'חגיגה אלגנטית', icon: '🍼', gradient: 'from-sky-950/50 to-pink-950/40', border: 'border-sky-400/30', hoverBorder: 'hover:border-sky-300/60', iconColor: 'text-sky-300', textColor: 'text-sky-100' },
+    { id: 'shabbat' as any, name: 'שבת', subtitle: 'לוק לארוחת שישי', icon: '🕯️', gradient: 'from-amber-950/60 to-orange-950/40', border: 'border-amber-500/30', hoverBorder: 'hover:border-amber-400/60', iconColor: 'text-amber-400', textColor: 'text-amber-100' },
+    { id: 'batmitzvah' as any, name: 'בת/בר מצווה', subtitle: 'הלוק המושלם', icon: '✡️', gradient: 'from-indigo-950/60 to-violet-950/40', border: 'border-indigo-500/30', hoverBorder: 'hover:border-indigo-400/60', iconColor: 'text-indigo-400', textColor: 'text-indigo-100' },
   ];
 
   const premiumEvents: { id: SeasonId; name: string; subtitle: string; icon: string; description: string; designers: string[]; looks: string }[] = [
     {
       id: 'wedding',
-      name: 'Wedding Couture',
-      subtitle: 'The Ceremony • The Reception • The After-Party',
+      name: 'קוטור חתונה',
+      subtitle: 'הטקס • הקבלת פנים • האפטר-פארטי',
       icon: '💍',
-      description: 'Three breathtaking looks for the most important day. From Vera Blanche bridal to Maison Laurent after-dark.',
+      description: 'שלושה לוקים עוצרי נשימה ליום החשוב ביותר. מכלות של ורה בלאנש ועד ערב של מזון לורן.',
       designers: ['Vera Blanche', 'Élie Soiré', 'Oscar de la Fleur', 'Rosso V', 'Marchessa'],
-      looks: '3 looks',
+      looks: '3 לוקים',
     },
     {
       id: 'bachelor',
-      name: 'Bachelor Bash',
-      subtitle: 'The Pre-Game • The Night Out • The Day After',
+      name: 'מסיבת רווקים/ות',
+      subtitle: 'ההכנות • הלילה בחוץ • היום שאחרי',
       icon: '🥂',
-      description: 'Three high-fashion party looks for the last hurrah. Casa Medusa night-out energy meets brunch recovery chic.',
+      description: 'שלושה לוקים של אופנה גבוהה למסיבה האחרונה. אנרגיית לילה של קאזה מדוזה פוגשת שיק של ברנצ׳.',
       designers: ['Arden Steele', 'Casa Medusa', 'Balmaire', 'Maison Laurent'],
-      looks: '3 looks',
+      looks: '3 לוקים',
     },
   ];
 
@@ -126,32 +129,32 @@ const SeasonalCollectionsPage: React.FC<SeasonalCollectionsPageProps> = ({
       {/* Header */}
       <div className="relative z-10 text-center mb-10">
         <p className="text-gold-500 text-sm font-semibold tracking-[0.3em] uppercase mb-2">
-          Curated by MonChéri
+          נאצר על ידי מון שרי
         </p>
         <h1 className="font-display text-4xl md:text-5xl lg:text-6xl text-white mb-3">
-          Collections & Events
+          קולקציות ואירועים
         </h1>
         <p className="text-gray-400 text-base max-w-md mx-auto">
-          Every occasion deserves its own fashion moment. Choose yours.
+          לכל אירוע מגיע רגע אופנה. בחרו את שלכם.
         </p>
       </div>
 
       {/* Section: Seasonal */}
       <div className="relative z-10 w-full max-w-4xl mb-10">
-        <h2 className="text-xs font-bold text-gray-500 uppercase tracking-[0.25em] mb-4 pl-1">Seasonal</h2>
+        <h2 className="text-xs font-bold text-gray-500 uppercase tracking-[0.25em] mb-4 pl-1">עונתי</h2>
         {renderGrid(seasons, 0)}
       </div>
 
       {/* Section: Special Events */}
       <div className="relative z-10 w-full max-w-4xl mb-10">
-        <h2 className="text-xs font-bold text-gray-500 uppercase tracking-[0.25em] mb-4 pl-1">Special Events</h2>
+        <h2 className="text-xs font-bold text-gray-500 uppercase tracking-[0.25em] mb-4 pl-1">אירועים מיוחדים</h2>
         {renderGrid(events, 500)}
       </div>
 
       {/* Section: Premium Collections */}
       <div className="relative z-10 w-full max-w-4xl mb-8">
         <h2 className="text-xs font-bold text-gold-500/70 uppercase tracking-[0.25em] mb-4 pl-1 flex items-center gap-2">
-          <span>✦</span> Premium Collections
+          <span>✦</span> קולקציות פרימיום
         </h2>
         <div className="space-y-4">
           {premiumEvents.map((event, index) => (
@@ -197,7 +200,7 @@ const SeasonalCollectionsPage: React.FC<SeasonalCollectionsPageProps> = ({
       {/* Section: Fashion Through The Ages */}
       {onSelectCinemaEra && (
         <div className="relative z-10 w-full max-w-4xl mb-10">
-          <h2 className="text-xs font-bold text-gray-500 uppercase tracking-[0.25em] mb-1 pl-1">Fashion Through The Ages</h2>
+          <h2 className="text-xs font-bold text-gray-500 uppercase tracking-[0.25em] mb-1 pl-1">אופנה לאורך הדורות</h2>
           <p className="text-[10px] text-gray-600 pl-1 mb-4">1800 — 2028 • Cinema Couture</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {[
@@ -258,7 +261,7 @@ const SeasonalCollectionsPage: React.FC<SeasonalCollectionsPageProps> = ({
       {isLoading && (
         <div className="mt-4 flex items-center gap-3 text-gray-400">
           <div className="w-5 h-5 border-2 border-gold-500/30 border-t-gold-500 rounded-full animate-spin" />
-          <span className="text-sm">Curating your look...</span>
+          <span className="text-sm">אוצרים את הלוק שלכם...</span>
         </div>
       )}
 
@@ -270,11 +273,11 @@ const SeasonalCollectionsPage: React.FC<SeasonalCollectionsPageProps> = ({
         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
         </svg>
-        Back to Styling
+        חזרה לעיצוב
       </button>
 
       <p className="mt-6 text-center text-xs text-gray-500 max-w-sm">
-        Collections curated by MonChéri Atelier from Aurélie, Rosso V, Estructura, and over 50 designer houses.
+        קולקציות נאצרו על ידי מון שרי מתוך מותגי טרמינל X.
       </p>
     </div>
   );

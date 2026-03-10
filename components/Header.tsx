@@ -31,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ onShowSavedClick, onShowDashboardClick,
         >
           <GlossyLipsIcon className="text-xl opacity-70" />
           <h1 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-white">
-            MonChéri
+            מון שרי
           </h1>
         </div>
 
@@ -55,7 +55,7 @@ const Header: React.FC<HeaderProps> = ({ onShowSavedClick, onShowDashboardClick,
             {isPremium && (
               <span className="text-gold-500 text-[10px] group-hover:animate-pulse">♛</span>
             )}
-            My Style
+            הסגנון שלי
           </button>
 
           {/* Saved Looks — secondary, kept for legacy coexistence */}
@@ -65,8 +65,8 @@ const Header: React.FC<HeaderProps> = ({ onShowSavedClick, onShowDashboardClick,
             aria-label="Show saved looks"
           >
             {savedLooksCount !== undefined && savedLooksCount > 0
-              ? `Saved (${savedLooksCount})`
-              : 'Saved'
+              ? `שמורים (${savedLooksCount})`
+              : 'שמורים'
             }
           </button>
         </div>

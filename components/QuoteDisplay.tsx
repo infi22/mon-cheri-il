@@ -7,16 +7,16 @@ type FashionWisdom = {
 };
 
 const fashionQuotes: FashionWisdom[] = [
-  { quote: 'Every mirror is a runway if you walk away from it slowly enough.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'philosophical' },
-  { quote: 'Style is the only language that doesn\'t need translation — just audacity.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'chaotic' },
-  { quote: 'The best outfit is the one that makes strangers wonder what you\'re celebrating.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'poetic' },
-  { quote: 'Fashion fades, but the memory of a perfect silhouette is eternal.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'mystical' },
-  { quote: 'Dress like you\'re already the person you\'re becoming.', attribution: 'Le Mot, MonChéri Atelier', vibe: 'savage' },
-  { quote: 'Elegance is when the inside is as beautiful as the outside.', attribution: 'Coco Chanel', vibe: 'philosophical' },
-  { quote: 'In a world full of trends, I want to remain a classic.', attribution: 'Iman', vibe: 'poetic' },
-  { quote: 'What you wear is how you present yourself to the world. Fashion is instant language.', attribution: 'Miuccia Prada', vibe: 'chaotic' },
-  { quote: 'Clothes mean nothing until someone lives in them.', attribution: 'Marc Jacobs', vibe: 'mystical' },
-  { quote: 'The joy of dressing is an art.', attribution: 'John Galliano', vibe: 'savage' },
+  { quote: 'כל מראה היא מסלול אם מתרחקים ממנה מספיק לאט.', attribution: 'לה מו, אטלייה מון שרי', vibe: 'philosophical' },
+  { quote: 'סטייל הוא השפה היחידה שלא צריכה תרגום — רק חוצפה.', attribution: 'לה מו, אטלייה מון שרי', vibe: 'chaotic' },
+  { quote: 'הלוק הכי טוב הוא זה שגורם לזרים לתהות מה אתם חוגגים.', attribution: 'לה מו, אטלייה מון שרי', vibe: 'poetic' },
+  { quote: 'אופנה נעלמת, אבל הזיכרון של סילואט מושלם הוא נצחי.', attribution: 'לה מו, אטלייה מון שרי', vibe: 'mystical' },
+  { quote: 'התלבשו כאילו אתם כבר מי שאתם הולכים להיות.', attribution: 'לה מו, אטלייה מון שרי', vibe: 'savage' },
+  { quote: 'אלגנטיות היא כשהפנים יפה כמו החוץ.', attribution: 'קוקו שאנל', vibe: 'philosophical' },
+  { quote: 'בעולם מלא טרנדים, אני רוצה להישאר קלאסית.', attribution: 'אימאן', vibe: 'poetic' },
+  { quote: 'מה שאתם לובשים הוא איך שאתם מציגים את עצמכם לעולם. אופנה היא שפה מיידית.', attribution: 'מיוצ׳ה פראדה', vibe: 'chaotic' },
+  { quote: 'לבגדים אין משמעות עד שמישהו חי בהם.', attribution: 'מארק ג׳ייקובס', vibe: 'mystical' },
+  { quote: 'השמחה שבהתלבשות היא אמנות.', attribution: 'ג׳ון גליאנו', vibe: 'savage' },
 ];
 
 const vibeConfig = {
@@ -95,7 +95,7 @@ const QuoteDisplay: React.FC = () => {
           <svg xmlns="http://www.w3.org/2000/svg" className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          {isRefreshing ? 'composing...' : 'refresh'}
+          {isRefreshing ? 'מלחינים...' : 'רענון'}
         </button>
       </div>
     </div>
